@@ -1,13 +1,58 @@
 ---
 const dores = [
-  'OS no papel some, rasga e não diz o que está parado.',
-  'Cliente liga toda hora perguntando se o carro está pronto.',
-  'Peça usada que ninguém lembrou de cobrar.',
+  {
+    icone: 'papel',
+    antes: 'OS no papel some e rasga',
+    detalhe: 'Ninguém sabe de bate-pronto qual carro está aguardando peça ou parado há dias no pátio.',
+  },
+  {
+    icone: 'telefone',
+    antes: 'Telefone tocando o dia inteiro',
+    detalhe: 'Cliente liga toda hora perguntando se o carro ficou pronto e quanto deu o orçamento.',
+  },
+  {
+    icone: 'peca',
+    antes: 'Peça usada que ficou sem cobrar',
+    detalhe: 'Na correria da bancada, o filtro ou óleo vai para o carro e ninguém lança na ordem nem baixa no estoque.',
+  },
 ];
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-12" aria-label="Problemas comuns de oficina">
+<section class="mx-auto max-w-6xl px-4 py-12 md:py-16" aria-label="Problemas comuns de oficina">
+  <div class="mb-8 max-w-2xl space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">A rotina sem controle custa caro</p>
+    <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      O que trava o lucro da oficina na correria do dia a dia
+    </h2>
+  </div>
+
   <ul class="grid gap-4 md:grid-cols-3">
-    {dores.map((d) => <li class="rounded-2xl bg-surface p-6 text-ink-muted">{d}</li>)}
+    {
+      dores.map((d) => (
+        <li class="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-white/[0.04] to-surface p-6 ring-1 ring-white/[0.08] transition-colors hover:ring-brand/30">
+          <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand-ink ring-1 ring-brand/25">
+            {d.icone === 'papel' && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M9 15l6-6M9 9l6 6" />
+              </svg>
+            )}
+            {d.icone === 'telefone' && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                <path d="M15 2a5 5 0 0 1 5 5M15 6a1 1 0 0 1 1 1" />
+              </svg>
+            )}
+            {d.icone === 'peca' && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            )}
+          </div>
+          <h3 class="mb-2 text-lg font-semibold text-ink">{d.antes}</h3>
+          <p class="text-sm leading-relaxed text-ink-muted">{d.detalhe}</p>
+        </li>
+      ))
+    }
   </ul>
 </section>

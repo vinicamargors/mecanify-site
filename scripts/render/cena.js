@@ -64,6 +64,8 @@ function trocarTela(raiz, nomeMaterial, mapa) {
         vMax = Math.max(vMax, uv.getY(i));
       }
       const t = mapa.clone();
+      t.wrapS = THREE.ClampToEdgeWrapping;
+      t.wrapT = THREE.ClampToEdgeWrapping;
       t.repeat.set(1 / (uMax - uMin), 1 / (vMax - vMin));
       t.offset.set(-uMin / (uMax - uMin), -vMin / (vMax - vMin));
       t.needsUpdate = true;

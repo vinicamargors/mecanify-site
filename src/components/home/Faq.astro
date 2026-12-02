@@ -2,21 +2,45 @@
 import { faq } from '../../content/faq';
 ---
 
-<section id="duvidas" class="mx-auto max-w-3xl space-y-8 px-4 py-16">
-  <h2 class="text-3xl font-semibold">Dúvidas frequentes</h2>
-  <div class="space-y-2">
+<section id="duvidas" class="mx-auto max-w-3xl space-y-8 px-4 py-16 md:py-20" aria-labelledby="faq-titulo">
+  <div class="space-y-2 text-center">
+    <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Tire suas dúvidas</p>
+    <h2 id="faq-titulo" class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Dúvidas frequentes</h2>
+  </div>
+
+  <div class="faq-lista space-y-3">
     {
       faq.map((f) => (
-        <details class="group rounded-2xl bg-surface">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium">
-            {f.pergunta}
-            <span aria-hidden="true" class="text-brand-ink transition-transform group-open:rotate-45">
+        <details class="group rounded-2xl bg-gradient-to-b from-white/[0.03] to-surface ring-1 ring-white/[0.08] transition-colors open:ring-brand/40">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 p-5 text-left font-medium text-ink transition-colors hover:text-brand-ink [&::-webkit-details-marker]:hidden">
+            <span>{f.pergunta}</span>
+            <span
+              aria-hidden="true"
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.05] text-brand-ink ring-1 ring-white/10 transition-transform duration-200 group-open:rotate-45 group-open:bg-brand/15 group-open:ring-brand/30"
+            >
               +
             </span>
           </summary>
-          <p class="px-5 pb-5 text-ink-muted">{f.resposta}</p>
+          <p class="px-5 pb-5 text-sm leading-relaxed text-ink-muted sm:text-base">{f.resposta}</p>
         </details>
       ))
     }
   </div>
 </section>
+
+<style>
+  .faq-lista details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .faq-lista details:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-lista details::details-content {
+      transition: block-size 0.25s ease, content-visibility 0.25s ease;
+      transition-behavior: allow-discrete;
+    }
+  }
+</style>

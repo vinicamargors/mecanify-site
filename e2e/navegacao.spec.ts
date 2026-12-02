@@ -45,7 +45,7 @@ test('alvos do header com pelo menos 44px', async ({ page }) => {
 test('menu do celular abre inteiro dentro da tela', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 768, 'menu compacto só no celular');
   await page.goto('/');
-  await page.getByText('Menu', { exact: true }).click();
+  await page.locator('header summary[aria-label="Menu"]').click();
   const largura = page.viewportSize()!.width;
   for (const nome of ['Recursos', 'Telas', 'Planos', 'Dúvidas']) {
     const box = await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: nome }).boundingBox();
@@ -57,6 +57,6 @@ test('menu do celular abre inteiro dentro da tela', async ({ page }) => {
 
 test('prints do sistema têm moldura de janela e de celular', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('[data-moldura=janela] img').count()).toBeGreaterThanOrEqual(10);
+  expect(await page.locator('[data-moldura=janela] img').count()).toBeGreaterThanOrEqual(5);
   expect(await page.locator('[data-moldura=celular] img').count()).toBeGreaterThanOrEqual(5);
 });

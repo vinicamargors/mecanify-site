@@ -1,20 +1,45 @@
 ---
 const passos = [
-  { n: '1', titulo: 'Crie a conta em 1 minuto', texto: 'Sem cartão de crédito.' },
-  { n: '2', titulo: 'Use tudo do Pátio Pro por 30 dias', texto: 'Cadastre clientes, abra ordens e controle o estoque.' },
-  { n: '3', titulo: 'Escolha o plano', texto: 'Se não escolher, seus dados continuam lá. Sem pegadinha.' },
+  {
+    n: '01',
+    titulo: 'Crie a conta em 1 minuto',
+    texto: 'Sem cartão de crédito e sem burocracia. Você entra direto no painel da sua oficina.',
+  },
+  {
+    n: '02',
+    titulo: 'Use tudo do Pátio Pro por 30 dias',
+    texto: 'Cadastre veículos pela placa, abra ordens de serviço, mande orçamento no WhatsApp e controle o estoque.',
+  },
+  {
+    n: '03',
+    titulo: 'Decida com calma no fim do teste',
+    texto: 'Escolha o plano ideal para o seu tamanho. Se não assinar na hora, seus dados continuam salvos para consulta.',
+  },
 ];
 ---
 
-<section class="mx-auto max-w-6xl space-y-8 px-4 py-16">
-  <h2 class="text-3xl font-semibold">Como funciona o teste grátis</h2>
+<section class="mx-auto max-w-6xl space-y-10 px-4 py-16">
+  <div class="max-w-2xl space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Comece hoje mesmo</p>
+    <h2 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Como funciona o teste grátis</h2>
+  </div>
+
   <ol class="grid gap-4 md:grid-cols-3">
     {
-      passos.map((p) => (
-        <li class="space-y-2 rounded-2xl bg-surface p-6">
-          <span class="text-3xl font-semibold tabular-nums text-brand-ink">{p.n}</span>
-          <h3 class="text-lg font-semibold">{p.titulo}</h3>
-          <p class="text-ink-muted">{p.texto}</p>
+      passos.map((p, idx) => (
+        <li class="relative flex flex-col gap-4 rounded-3xl bg-gradient-to-b from-white/[0.04] to-surface p-6 ring-1 ring-white/[0.08] sm:p-7">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand/15 font-mono text-sm font-semibold tabular-nums text-brand-ink ring-1 ring-brand/30">
+              {p.n}
+            </span>
+            {idx < passos.length - 1 && (
+              <span aria-hidden="true" class="hidden h-px flex-1 bg-gradient-to-r from-brand/35 to-transparent md:block" />
+            )}
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-semibold text-ink">{p.titulo}</h3>
+            <p class="text-sm leading-relaxed text-ink-muted">{p.texto}</p>
+          </div>
         </li>
       ))
     }

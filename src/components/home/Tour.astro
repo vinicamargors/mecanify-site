@@ -2,22 +2,72 @@
 import Tela from '../Tela.astro';
 
 const telas = [
-  { id: 'radar', rotulo: 'Radar', alt: 'Radar do Pátio' },
-  { id: 'ordens', rotulo: 'Ordens', alt: 'Ordens de serviço' },
-  { id: 'estoque', rotulo: 'Estoque', alt: 'Estoque de peças' },
-  { id: 'financeiro', rotulo: 'Financeiro', alt: 'Caixa e financeiro' },
-  { id: 'equipe', rotulo: 'Equipe', alt: 'Equipe e RH' },
+  {
+    id: 'radar',
+    rotulo: 'Radar',
+    alt: 'Radar do Pátio',
+    titulo: 'Pátio sempre à vista, sem caminhar até o carro',
+    texto:
+      'O Radar mostra o que está parado, aguardando peça, em execução e finalizado. A placa funciona como identidade rápida de cada serviço.',
+    pontos: ['Visão por etapa em tempo real', 'Alertas de ordens paradas há mais dias', 'Resumo de peças em nível crítico'],
+  },
+  {
+    id: 'ordens',
+    rotulo: 'Ordens',
+    alt: 'Ordens de serviço',
+    titulo: 'Ordens de serviço com etapas claras do início ao pagamento',
+    texto:
+      'Orçamento, aguardando peça, em execução, finalizado e pago. O mecânico avança a etapa pelo celular e o balcão acompanha na hora.',
+    pontos: ['Peças e mão de obra separadas com clareza', 'Histórico por placa e cliente', 'Envio rápido de orçamento'],
+  },
+  {
+    id: 'estoque',
+    rotulo: 'Estoque',
+    alt: 'Estoque de peças',
+    titulo: 'Estoque de peças com baixa automática na OS',
+    texto:
+      'A peça lançada na ordem sai do estoque na mesma hora, já calculando custo e margem. O sistema avisa antes da prateleira zerar.',
+    pontos: ['Alerta de estoque mínimo', 'Custo, preço de venda e margem visíveis', 'Sem peça esquecida sem cobrar'],
+  },
+  {
+    id: 'financeiro',
+    rotulo: 'Financeiro',
+    alt: 'Caixa e financeiro',
+    titulo: 'Caixa, contas a pagar/receber e DRE de verdade',
+    texto:
+      'Entradas, despesas, fluxo do mês, DRE e balanço organizados. Dinheiro só muda com confirmação explícita para evitar erros.',
+    pontos: ['Lucro líquido e margem do período', 'Contas pendentes e vencidas', 'Exportação simples em CSV'],
+  },
+  {
+    id: 'equipe',
+    rotulo: 'Equipe',
+    alt: 'Equipe e RH',
+    titulo: 'Equipe, comissões, ponto e avaliações dos clientes',
+    texto:
+      'Organize colaboradores, cargos, folha, escalas, ponto eletrônico e acompanhe a nota de cada serviço avaliado pelo cliente.',
+    pontos: ['Perfis separados por função', 'Controle de escalas e folha', 'Avaliação por atendimento'],
+  },
 ] as const;
 ---
 
-<section id="telas" class="mx-auto max-w-6xl space-y-8 px-4 py-16">
-  <div class="max-w-2xl space-y-3">
-    <h2 class="text-3xl font-semibold">Veja as telas</h2>
-    <p class="text-ink-muted">No computador do balcão e no celular do pátio.</p>
-  </div>
+<section id="telas" class="mx-auto max-w-6xl space-y-10 px-4 py-16 md:py-24">
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <div class="max-w-2xl space-y-2.5">
+      <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Veja o sistema por dentro</p>
+      <h2 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Tudo da oficina, no computador do balcão e no celular do pátio
+      </h2>
+      <p class="text-base text-ink-muted">
+        Alterne entre os módulos abaixo para ver cada tela real do Mecanify em funcionamento.
+      </p>
+    </div>
 
-  <div data-tour class="space-y-6">
-    <div role="tablist" aria-label="Telas do sistema" class="inline-flex flex-wrap gap-1 rounded-full bg-muted p-1">
+    <div
+      data-tour-controles
+      role="tablist"
+      aria-label="Telas do sistema"
+      class="inline-flex flex-wrap gap-1 self-start rounded-full bg-surface p-1.5 ring-1 ring-white/10 lg:shrink-0 lg:flex-nowrap"
+    >
       {
         telas.map((t, i) => (
           <button
@@ -27,14 +77,16 @@ const telas = [
             aria-controls={`tour-painel-${t.id}`}
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
-            class="min-h-11 rounded-full px-4 text-sm font-medium text-ink-muted aria-selected:bg-brand aria-selected:text-on-brand"
+            class="min-h-11 rounded-full px-4 text-sm font-medium text-ink-muted transition-all hover:text-ink aria-selected:bg-brand aria-selected:font-semibold aria-selected:text-on-brand aria-selected:shadow-[0_4px_16px_rgb(var(--c-brand)/0.35)]"
           >
             {t.rotulo}
           </button>
         ))
       }
     </div>
+  </div>
 
+  <div data-tour class="space-y-6">
     {
       telas.map((t, i) => (
         <div
@@ -42,10 +94,27 @@ const telas = [
           id={`tour-painel-${t.id}`}
           aria-labelledby={`tour-aba-${t.id}`}
           hidden={i !== 0}
-          class="grid items-end gap-6 md:grid-cols-[1fr_auto]"
+          class="space-y-6 rounded-3xl bg-gradient-to-b from-white/[0.04] to-surface/90 p-5 ring-1 ring-white/[0.08] sm:p-8"
         >
-          <Tela tela={t.id} largura={1440} alt={`${t.alt} no computador`} class="w-full" />
-          <Tela tela={t.id} largura={390} alt={`${t.alt} no celular`} class="hidden w-56 md:block" />
+          <div class="grid gap-6 border-b border-white/[0.06] pb-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div class="space-y-2">
+              <h3 class="text-xl font-semibold text-ink sm:text-2xl">{t.titulo}</h3>
+              <p class="text-sm leading-relaxed text-ink-muted sm:text-base">{t.texto}</p>
+            </div>
+            <ul class="grid gap-2 text-sm text-ink sm:grid-cols-2 lg:grid-cols-1">
+              {t.pontos.map((ponto) => (
+                <li class="flex items-center gap-2.5 rounded-xl bg-canvas/50 px-3.5 py-2 ring-1 ring-white/[0.05]">
+                  <span aria-hidden="true" class="text-brand-ink">✓</span>
+                  <span>{ponto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="grid items-end gap-6 md:grid-cols-[1fr_auto]">
+            <Tela tela={t.id} largura={1440} prioridade={i === 0} alt={`${t.alt} no computador`} class="w-full" />
+            <Tela tela={t.id} largura={390} alt={`${t.alt} no celular`} class="mx-auto w-52 sm:w-56" />
+          </div>
         </div>
       ))
     }
@@ -53,10 +122,10 @@ const telas = [
 </section>
 
 <script>
-  const tour = document.querySelector<HTMLElement>('[data-tour]');
-  if (tour) {
-    const abas = Array.from(tour.querySelectorAll<HTMLButtonElement>('[role=tab]'));
-    const paineis = Array.from(tour.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+  const secao = document.getElementById('telas');
+  if (secao) {
+    const abas = Array.from(secao.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const paineis = Array.from(secao.querySelectorAll<HTMLElement>('[role=tabpanel]'));
 
     const selecionar = (i: number, foco = false) => {
       abas.forEach((a, j) => {
@@ -69,7 +138,7 @@ const telas = [
     };
 
     abas.forEach((a, i) => a.addEventListener('click', () => selecionar(i)));
-    tour.addEventListener('keydown', (e) => {
+    secao.addEventListener('keydown', (e) => {
       const i = abas.findIndex((a) => a === document.activeElement);
       if (i < 0) return;
       const n = abas.length;

@@ -12,11 +12,13 @@ interface Props {
 const { href, variante = 'primario', cadastro = false, origem, class: extra = '' } = Astro.props;
 const destino = cadastro ? site.urls.cadastro : href;
 const base =
-  'inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-medium transition-colors';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-all duration-200 active:scale-[0.99]';
 const estilos = {
-  primario: 'bg-brand text-on-brand hover:bg-brand-hover',
-  secundario: 'bg-muted text-ink hover:bg-line',
-  fantasma: 'text-ink hover:bg-muted',
+  primario:
+    'bg-brand text-on-brand shadow-[0_8px_28px_-6px_rgb(var(--c-brand)/0.45)] ring-1 ring-inset ring-white/25 hover:bg-brand-hover hover:shadow-[0_12px_34px_-6px_rgb(var(--c-brand)/0.6)]',
+  secundario:
+    'bg-surface/90 text-ink ring-1 ring-white/10 hover:bg-muted hover:ring-white/20',
+  fantasma: 'text-ink hover:bg-white/[0.06]',
 };
 ---
 

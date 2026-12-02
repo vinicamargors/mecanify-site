@@ -12,22 +12,46 @@ const poster = (base: string) => `${base}/000.webp`;
     <!-- Véu sobre o fundo animado onde fica o texto: mantém o título legível. -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-canvas via-canvas/80 to-transparent lg:bg-gradient-to-r lg:via-canvas/70"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-canvas via-canvas/85 to-transparent lg:bg-gradient-to-r lg:via-canvas/75"
     >
     </div>
-    <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:py-24">
+
+    <!-- Glow radial âmbar suave atrás dos aparelhos -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute right-[-8%] top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-brand/[0.11] blur-[120px] lg:block"
+    >
+    </div>
+
+    <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-20">
       <div class="space-y-6">
-        <h1 class="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-          Sistema para oficina mecânica que cabe no ritmo do pátio
+        <div class="inline-flex items-center gap-2 rounded-full bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-ink-muted ring-1 ring-white/10 backdrop-blur">
+          <span class="h-2 w-2 rounded-full bg-brand shadow-[0_0_10px_rgb(var(--c-brand))]"></span>
+          <span>Gestão prática do balcão ao elevador</span>
+        </div>
+
+        <h1 class="text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]">
+          Sistema para oficina mecânica que cabe no{' '}
+          <span class="bg-gradient-to-r from-brand-ink via-brand to-amber-200 bg-clip-text text-transparent">
+            ritmo do pátio
+          </span>
         </h1>
-        <p class="max-w-xl text-lg text-ink-muted">
+
+        <p class="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
           Ordens de serviço, pátio, estoque, caixa e equipe em um só lugar. No computador do balcão ou no celular, com
           a mão suja de graxa.
         </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <Botao cadastro origem="hero" class="h-12 px-6 text-base">Testar 30 dias grátis</Botao>
-          <Botao href="#telas" variante="secundario" class="h-12 px-6 text-base">Ver o sistema</Botao>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <Botao cadastro origem="hero" class="h-12 px-6 text-base">
+            Testar 30 dias grátis
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 8h9M8.5 4l4 4-4 4"></path>
+            </svg>
+          </Botao>
+          <Botao href="#telas" variante="secundario" class="h-12 px-6 text-base">Ver o sistema por dentro</Botao>
         </div>
+
         <SeloTeste />
       </div>
 
@@ -37,6 +61,11 @@ const poster = (base: string) => `${base}/000.webp`;
           data-fixo-visual
           class="relative -mx-4 aspect-[3/4] w-[calc(100%+2rem)] md:mx-auto md:aspect-[6/5] md:w-full"
         >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-8 rounded-full bg-brand/[0.12] blur-3xl lg:hidden"
+          >
+          </div>
           <picture id="hero-poster" class="block h-full w-full">
             <source media="(max-width: 767px)" type="image/webp" srcset={poster(celular.base)} />
             <img
@@ -45,13 +74,13 @@ const poster = (base: string) => `${base}/000.webp`;
               width={desktop.largura}
               height={desktop.altura}
               fetchpriority="high"
-              class="h-full w-full object-contain"
+              class="h-full w-full object-contain drop-shadow-[0_28px_50px_rgba(0,0,0,0.65)]"
             />
           </picture>
           <canvas
             id="hero-seq"
             aria-hidden="true"
-            class="pointer-events-none absolute inset-0 h-full w-full"
+            class="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_28px_50px_rgba(0,0,0,0.65)]"
             data-base-desktop={desktop.base}
             data-total-desktop={desktop.total}
             data-base-celular={celular.base}
@@ -101,5 +130,4 @@ const poster = (base: string) => `${base}/000.webp`;
       // Sem canvas 2D: o pôster continua visível.
     }
   }
-
 </script>

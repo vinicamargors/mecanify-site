@@ -4,82 +4,102 @@ import { precoAnualMensal } from '../../lib/precos';
 import { site } from '../../site.config';
 ---
 
-<section id="planos" data-periodo="mensal" class="mx-auto max-w-6xl space-y-10 px-4 py-16">
+<section id="planos" data-periodo="mensal" class="mx-auto max-w-6xl space-y-12 px-4 py-16 md:py-24">
   <div class="space-y-4 text-center">
-    <h2 class="text-3xl font-semibold">Planos para cada tamanho de oficina</h2>
-    <p class="text-ink-muted">Todos começam com 30 dias grátis, com tudo do Pátio Pro liberado.</p>
+    <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Investimento transparente</p>
+    <h2 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Planos para cada tamanho de oficina</h2>
+    <p class="mx-auto max-w-xl text-base text-ink-muted">
+      Todos começam com 30 dias grátis, com tudo do Pátio Pro liberado. Sem cartão e sem fidelidade.
+    </p>
 
-    <div
-      role="radiogroup"
-      aria-label="Período de cobrança"
-      data-toggle-periodo
-      class="inline-flex gap-1 rounded-full bg-muted p-1"
-    >
-      <button
-        type="button"
-        role="radio"
-        aria-checked="true"
-        data-periodo-valor="mensal"
-        tabindex="0"
-        class="min-h-11 rounded-full px-5 text-sm font-medium text-ink-muted aria-checked:bg-brand aria-checked:text-on-brand"
+    <div class="pt-2">
+      <div
+        role="radiogroup"
+        aria-label="Período de cobrança"
+        data-toggle-periodo
+        class="inline-flex items-center gap-1 rounded-full bg-surface p-1.5 ring-1 ring-white/10"
       >
-        Mensal
-      </button>
-      <button
-        type="button"
-        role="radio"
-        aria-checked="false"
-        data-periodo-valor="anual"
-        tabindex="-1"
-        class="min-h-11 rounded-full px-5 text-sm font-medium text-ink-muted aria-checked:bg-brand aria-checked:text-on-brand"
-      >
-        Anual <span class="ml-1 text-xs">2 meses grátis</span>
-      </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked="true"
+          data-periodo-valor="mensal"
+          tabindex="0"
+          class="min-h-11 rounded-full px-5 text-sm font-medium text-ink-muted transition-all hover:text-ink aria-checked:bg-brand aria-checked:font-semibold aria-checked:text-on-brand aria-checked:shadow-[0_4px_16px_rgb(var(--c-brand)/0.35)]"
+        >
+          Mensal
+        </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          data-periodo-valor="anual"
+          tabindex="-1"
+          class="group inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-ink-muted transition-all hover:text-ink aria-checked:bg-brand aria-checked:font-semibold aria-checked:text-on-brand aria-checked:shadow-[0_4px_16px_rgb(var(--c-brand)/0.35)]"
+        >
+          <span>Anual</span>
+          <span class="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-ink ring-1 ring-brand/30 group-aria-checked:bg-on-brand/15 group-aria-checked:text-on-brand group-aria-checked:ring-on-brand/20">
+            2 meses grátis
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <div class="grid gap-4 lg:grid-cols-3">
+  <div class="grid items-stretch gap-6 lg:grid-cols-3">
     {
       site.planos.map((p) => (
         <article
-          class={`flex flex-col gap-5 rounded-2xl p-6 ${p.destaque ? 'bg-muted ring-2 ring-brand' : 'bg-surface'}`}
+          class:list={[
+            'relative flex flex-col gap-6 rounded-3xl p-7 transition-transform',
+            p.destaque
+              ? 'bg-[radial-gradient(120%_80%_at_50%_0%,rgb(var(--c-brand)/0.16),transparent_65%)] bg-muted shadow-[0_24px_80px_-24px_rgb(var(--c-brand)/0.35)] ring-2 ring-brand lg:-translate-y-2'
+              : 'bg-gradient-to-b from-white/[0.035] to-surface ring-1 ring-white/[0.08]',
+          ]}
         >
-          <header class="space-y-1">
+          <header class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-semibold">{p.nome}</h3>
+              <h3 class="text-xl font-semibold text-ink">{p.nome}</h3>
               {p.destaque && (
-                <span class="rounded-full bg-brand px-3 py-1 text-xs font-medium text-on-brand">Mais escolhido</span>
+                <span class="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-on-brand shadow-sm">
+                  Mais escolhido
+                </span>
               )}
             </div>
             <p class="text-sm text-ink-muted">{p.paraQuem}</p>
           </header>
 
-          <div class="tabular-nums">
-            <p class="preco-mensal flex items-baseline gap-1">
-              <span class="text-4xl font-semibold">{`R$ ${p.mensal}`}</span>
+          <div class="border-y border-white/[0.07] py-5 tabular-nums">
+            <p class="preco-mensal flex items-baseline gap-1.5">
+              <span class="text-4xl font-semibold tracking-tight text-ink sm:text-[2.65rem]">{`R$ ${p.mensal}`}</span>
               <span class="text-sm text-ink-muted">/mês</span>
             </p>
-            <p class="preco-anual flex items-baseline gap-1">
-              <span class="text-4xl font-semibold">{`R$ ${precoAnualMensal(p.mensal)}`}</span>
+            <p class="preco-anual flex items-baseline gap-1.5">
+              <span class="text-4xl font-semibold tracking-tight text-ink sm:text-[2.65rem]">{`R$ ${precoAnualMensal(p.mensal)}`}</span>
               <span class="text-sm text-ink-muted">/mês no anual</span>
             </p>
-            <p class="preco-anual mt-1 text-sm text-brand-ink">2 meses grátis: pague 10, use 12</p>
+            <p class="preco-anual mt-1.5 text-sm font-medium text-brand-ink">2 meses grátis: pague 10, use 12</p>
           </div>
 
-          <ul class="flex-1 space-y-2 text-sm">
+          <ul class="flex-1 space-y-3 text-sm text-ink">
             {
               p.itens.map((i) => (
-                <li class="flex gap-2">
-                  <span aria-hidden="true" class="text-brand-ink">
+                <li class="flex items-start gap-2.5">
+                  <span aria-hidden="true" class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs text-brand-ink">
                     ✓
                   </span>
-                  <span>{i}</span>
+                  <span class="leading-relaxed">{i}</span>
                 </li>
               ))
             }
           </ul>
 
-          <Botao cadastro origem={`planos-${p.id}`} variante={p.destaque ? 'primario' : 'secundario'}>
+          <Botao
+            cadastro
+            origem={`planos-${p.id}`}
+            variante={p.destaque ? 'primario' : 'secundario'}
+            class="h-12 w-full"
+          >
             Testar 30 dias grátis
           </Botao>
         </article>

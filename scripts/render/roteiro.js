@@ -14,22 +14,22 @@ export const ROTEIROS = {
   desktop: (p) => {
     const abre = faixa(p, 0, 0.45);
     const vira = faixa(p, 0, 1);
-    const entra = faixa(p, 0.3, 0.85);
-    const aproxima = faixa(p, 0.5, 1);
+    const entra = faixa(p, 0.08, 0.82);
+    const aproxima = faixa(p, 0.45, 1);
     return {
-      tampa: lerp(-1.2, -1.83, abre),
-      notebook: { x: lerp(0.15, -0.5, entra), y: 0, z: 0, giro: lerp(-0.6, -0.12, vira) },
+      tampa: lerp(-1.35, -1.83, abre),
+      notebook: { x: lerp(0.05, -0.5, entra), y: 0, z: 0, giro: lerp(-0.52, -0.12, vira) },
       celular: {
-        x: lerp(2.9, 2.1, entra),
-        y: lerp(-3.2, 0.05, entra),
+        x: lerp(3.0, 2.1, entra),
+        y: lerp(-4.8, 0.05, entra),
         z: 1.5,
-        giro: lerp(Math.PI + 0.9, -0.35, entra),
-        inclina: lerp(0.25, 0.04, entra),
+        giro: lerp(Math.PI + 0.75, -0.35, entra),
+        inclina: lerp(0.22, 0.04, entra),
         escala: 1.25,
       },
       camera: {
-        pos: [lerp(0.8, 0.6, aproxima), lerp(2.6, 2.0, aproxima), lerp(11.5, 10.2, aproxima)],
-        alvo: [0.6, lerp(0.75, 0.95, aproxima), 0],
+        pos: [lerp(0.75, 0.6, aproxima), lerp(2.45, 2.0, aproxima), lerp(11.2, 10.2, aproxima)],
+        alvo: [0.55, lerp(0.82, 0.95, aproxima), 0],
       },
     };
   },
