@@ -111,7 +111,7 @@ const telas = [
             </ul>
           </div>
 
-          <div class="grid items-end gap-6 md:grid-cols-[1fr_auto]">
+          <div class="tour-imagens grid items-end gap-6 md:grid-cols-[1fr_auto]">
             <Tela tela={t.id} largura={1440} prioridade={i === 0} alt={`${t.alt} no computador`} class="w-full" />
             <Tela tela={t.id} largura={390} alt={`${t.alt} no celular`} class="mx-auto w-52 sm:w-56" />
           </div>
@@ -120,6 +120,18 @@ const telas = [
     }
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [role='tabpanel']:not([hidden]) .tour-imagens {
+      animation: apresentar-tela 350ms ease-out both;
+    }
+    @keyframes apresentar-tela {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
 
 <script>
   const secao = document.getElementById('telas');

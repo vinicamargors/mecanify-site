@@ -1,133 +1,35 @@
 ---
 import Botao from '../Botao.astro';
 import SeloTeste from '../SeloTeste.astro';
-import sequencias from '../../lib/sequencia.json';
-
-const { desktop, celular } = sequencias;
-const poster = (base: string) => `${base}/000.webp`;
 ---
 
-<section data-hero-palco class="relative">
-  <div data-hero-fixo class="relative overflow-clip">
-    <!-- Véu sobre o fundo animado onde fica o texto: mantém o título legível. -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-canvas via-canvas/85 to-transparent lg:bg-gradient-to-r lg:via-canvas/75"
-    >
+<section class="hero-oficina">
+  <img class="hero-foto" src="/oficina-hero.webp" alt="" width="1774" height="887" fetchpriority="high" />
+  <div class="hero-conteudo">
+    <h1>Sistema para oficinas mecânicas</h1>
+    <p>Organize ordens de serviço, envie orçamentos pelo WhatsApp e controle o estoque em um só lugar.</p>
+    <div class="hero-acoes">
+      <Botao cadastro origem="hero" class="h-12 px-6">Testar 30 dias grátis</Botao>
+      <Botao href="#demonstracao" variante="secundario" class="h-12 px-6">Ver o sistema por dentro</Botao>
     </div>
-
-    <!-- Glow radial âmbar suave atrás dos aparelhos -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute right-[-8%] top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-brand/[0.11] blur-[120px] lg:block"
-    >
-    </div>
-
-    <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-      <div class="space-y-6">
-        <div class="inline-flex items-center gap-2 rounded-full bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-ink-muted ring-1 ring-white/10 backdrop-blur">
-          <span class="h-2 w-2 rounded-full bg-brand shadow-[0_0_10px_rgb(var(--c-brand))]"></span>
-          <span>Gestão prática do balcão ao elevador</span>
-        </div>
-
-        <h1 class="text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]">
-          Sistema para oficina mecânica que cabe no{' '}
-          <span class="bg-gradient-to-r from-brand-ink via-brand to-amber-200 bg-clip-text text-transparent">
-            ritmo do pátio
-          </span>
-        </h1>
-
-        <p class="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-          Ordens de serviço, pátio, estoque, caixa e equipe em um só lugar. No computador do balcão ou no celular, com
-          a mão suja de graxa.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-1">
-          <Botao cadastro origem="hero" class="h-12 px-6 text-base">
-            Testar 30 dias grátis
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3.5 8h9M8.5 4l4 4-4 4"></path>
-            </svg>
-          </Botao>
-          <Botao href="#telas" variante="secundario" class="h-12 px-6 text-base">Ver o sistema por dentro</Botao>
-        </div>
-
-        <SeloTeste />
-      </div>
-
-      <!-- Abaixo de 1024px só o visual fica preso (o texto não caberia numa tela presa). -->
-      <div data-palco-visual class="relative">
-        <div
-          data-fixo-visual
-          class="relative -mx-4 aspect-[3/4] w-[calc(100%+2rem)] md:mx-auto md:aspect-[6/5] md:w-full"
-        >
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-8 rounded-full bg-brand/[0.12] blur-3xl lg:hidden"
-          >
-          </div>
-          <picture id="hero-poster" class="block h-full w-full">
-            <source media="(max-width: 767px)" type="image/webp" srcset={poster(celular.base)} />
-            <img
-              src={poster(desktop.base)}
-              alt="Notebook e celular com o Radar do Pátio do Mecanify aberto: ordens de serviço divididas por etapa"
-              width={desktop.largura}
-              height={desktop.altura}
-              fetchpriority="high"
-              class="h-full w-full object-contain drop-shadow-[0_28px_50px_rgba(0,0,0,0.65)]"
-            />
-          </picture>
-          <canvas
-            id="hero-seq"
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_28px_50px_rgba(0,0,0,0.65)]"
-            data-base-desktop={desktop.base}
-            data-total-desktop={desktop.total}
-            data-base-celular={celular.base}
-            data-total-celular={celular.total}></canvas>
-        </div>
-      </div>
-    </div>
+    <SeloTeste />
   </div>
 </section>
 
-<script>
-  import { montarSequencia } from './SequenciaHero';
-
-  const palcoHero = document.querySelector<HTMLElement>('[data-hero-palco]');
-  const fixoHero = document.querySelector<HTMLElement>('[data-hero-fixo]');
-  const palcoVisual = document.querySelector<HTMLElement>('[data-palco-visual]');
-  const fixoVisual = document.querySelector<HTMLElement>('[data-fixo-visual]');
-  const animado = document.documentElement.hasAttribute('data-hero-animado');
-  const limitar = (v: number) => Math.min(Math.max(v, 0), 1);
-
-  /** Progresso do trecho preso: o hero inteiro no desktop, só o visual abaixo de 1024px. */
-  function progressoSequencia(): number {
-    const desktop = matchMedia('(min-width: 1024px)').matches;
-    const palco = desktop ? palcoHero : palcoVisual;
-    const fixo = desktop ? fixoHero : fixoVisual;
-    if (!palco || !fixo) return 0;
-    const topo = parseFloat(getComputedStyle(fixo).top) || 0;
-    const curso = Math.max(1, palco.offsetHeight - fixo.offsetHeight);
-    return limitar((topo - palco.getBoundingClientRect().top) / curso);
+<style>
+  .hero-oficina { position: relative; min-height: min(720px, 82vh); display: flex; align-items: center; overflow: hidden; background: #111214; }
+  .hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+  .hero-oficina::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,13,14,.97) 0%, rgba(12,13,14,.78) 37%, transparent 75%); }
+  .hero-conteudo { position: relative; z-index: 1; width: min(72rem, 100%); margin: auto; padding: 6rem 1rem; }
+  h1 { max-width: 620px; font-size: clamp(2.8rem, 5.8vw, 5.4rem); font-weight: 650; line-height: 1.03; letter-spacing: -.045em; color: #fff; }
+  p { max-width: 490px; margin: 1.5rem 0; color: #e1dfda; font-size: 1.125rem; line-height: 1.6; }
+  .hero-acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.5rem; }
+  @media (max-width: 767px) {
+    .hero-oficina { display: block; min-height: 0; padding-bottom: 19rem; }
+    .hero-foto { inset: auto 0 0; height: 22rem; object-position: 73% center; }
+    .hero-oficina::after { background: linear-gradient(180deg, #111214 0%, #111214 53%, transparent 83%); }
+    .hero-conteudo { padding: 4rem 1.25rem 0; }
+    h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
+    p { font-size: 1rem; }
   }
-
-  // --- Sequência de quadros ---
-  const canvasSeq = document.getElementById('hero-seq') as HTMLCanvasElement | null;
-  const poster = document.getElementById('hero-poster');
-  if (canvasSeq) {
-    const celular = matchMedia('(max-width: 767px)').matches;
-    const d = canvasSeq.dataset;
-    try {
-      montarSequencia(canvasSeq, {
-        base: (celular ? d.baseCelular : d.baseDesktop)!,
-        total: Number(celular ? d.totalCelular : d.totalDesktop),
-        progresso: progressoSequencia,
-        estatico: !animado,
-        aoPrimeiroQuadro: () => poster?.setAttribute('data-oculto', ''),
-      });
-    } catch {
-      // Sem canvas 2D: o pôster continua visível.
-    }
-  }
-</script>
+</style>

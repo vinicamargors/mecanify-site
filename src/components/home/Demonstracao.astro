@@ -1,0 +1,37 @@
+---
+import Tela from '../Tela.astro';
+---
+<section id="demonstracao" class="demo">
+  <div class="demo-inner">
+    <div class="demo-copy">
+      <p class="demo-kicker">Da entrada à entrega</p>
+      <h2>Veja o trabalho acontecer.</h2>
+      <p>Uma ordem de serviço acompanha cada etapa da oficina. Explore o fluxo no Mecanify.</p>
+      <div class="steps" aria-label="Etapas da demonstração">
+        <button type="button" data-step="0" aria-pressed="true"><span>1</span> Abrir ordem de serviço</button>
+        <button type="button" data-step="1" aria-pressed="false"><span>2</span> Enviar orçamento</button>
+        <button type="button" data-step="2" aria-pressed="false"><span>3</span> Acompanhar no pátio</button>
+      </div>
+    </div>
+    <div class="demo-screen" aria-live="polite">
+      <div class="demo-bar"><span></span><span></span><span></span><strong>Mecanify</strong></div>
+      <div data-frame="0"><div class="demo-state"><span>Ordem de serviço demonstrativa</span><strong>Revisão do veículo</strong><small>Em orçamento</small></div><Tela tela="ordens" largura={1440} alt="Tela de ordens de serviço do Mecanify" class="w-full" /><p>Ordens de serviço em um só lugar</p></div>
+      <div data-frame="1" hidden><div class="demo-state"><span>Ordem de serviço demonstrativa</span><strong>Orçamento enviado</strong><small>Aguardando aprovação</small></div><Tela tela="ordens" largura={1440} alt="Tela de ordens de serviço para preparar um orçamento" class="w-full" /><p>Compartilhe o orçamento com o cliente pelo WhatsApp</p></div>
+      <div data-frame="2" hidden><div class="demo-state"><span>Ordem de serviço demonstrativa</span><strong>Revisão do veículo</strong><small>Em andamento no pátio</small></div><Tela tela="radar" largura={1440} alt="Radar do Pátio do Mecanify" class="w-full" /><p>Acompanhe as etapas do serviço no pátio</p></div>
+    </div>
+  </div>
+</section>
+<style>
+.demo{background:#f5f4f1;color:#171819;padding:6rem 1.25rem}.demo-inner{max-width:72rem;margin:auto;display:grid;grid-template-columns:.75fr 1.25fr;gap:4rem;align-items:center}.demo-kicker{color:#8b5909;font-weight:650;font-size:.9rem}.demo h2{font-size:clamp(2.5rem,4.5vw,4.4rem);line-height:1.04;letter-spacing:-.045em;font-weight:650;margin:1rem 0}.demo-copy>p:not(.demo-kicker){color:#515254;font-size:1.05rem;line-height:1.6}.steps{display:grid;gap:.4rem;margin-top:2rem}.steps button{text-align:left;padding:.85rem 1rem;border-radius:.75rem;color:#424345;display:flex;align-items:center;gap:.8rem}.steps button[aria-pressed=true]{background:#171819;color:white}.steps button span{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:#eadbc0;color:#392808;font-weight:700}.demo-screen{border-radius:1rem;overflow:hidden;background:#fff;box-shadow:0 25px 70px #0002;min-width:0}.demo-bar{height:2.8rem;display:flex;align-items:center;gap:.4rem;padding:0 1rem;background:#232426;color:#fff}.demo-bar span{width:.45rem;height:.45rem;background:#777;border-radius:50%}.demo-bar strong{margin:auto;font-size:.75rem;font-weight:500;color:#c3c3c3}.demo-state{display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;border-bottom:1px solid #e6e3de;font-size:.75rem;flex-wrap:wrap}.demo-state span{color:#666}.demo-state small{margin-left:auto;border-radius:1rem;background:#f8e4be;color:#6d470a;padding:.35rem .6rem;font-weight:600}.demo-screen p{padding:1rem 1.25rem;font-size:.85rem;font-weight:600}.demo-screen [hidden]{display:none}@media(max-width:800px){.demo{padding:4rem 1.25rem}.demo-inner{grid-template-columns:1fr;gap:2rem}.demo h2{font-size:2.7rem}}@media(prefers-reduced-motion:no-preference){.demo-screen [data-frame]:not([hidden]){animation:appear .3s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+<script>
+const demo = document.getElementById('demonstracao');
+if (demo) {
+  const buttons = Array.from(demo.querySelectorAll<HTMLButtonElement>('[data-step]'));
+  const frames = Array.from(demo.querySelectorAll<HTMLElement>('[data-frame]'));
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+    frames.forEach((frame, i) => { frame.hidden = i !== index; });
+  }));
+}
+</script>

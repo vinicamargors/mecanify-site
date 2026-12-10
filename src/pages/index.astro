@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
+import Demonstracao from '../components/home/Demonstracao.astro';
 import Dores from '../components/home/Dores.astro';
 import Tour from '../components/home/Tour.astro';
 import Recursos from '../components/home/Recursos.astro';
@@ -27,13 +28,6 @@ const aplicativo = {
   operatingSystem: 'Web',
   url: site.urls.site,
   inLanguage: 'pt-BR',
-  offers: site.planos.map((p) => ({
-    '@type': 'Offer',
-    name: p.nome,
-    price: String(p.mensal),
-    priceCurrency: 'BRL',
-    url: `${site.urls.site}/#planos`,
-  })),
 };
 
 const perguntas = {
@@ -54,6 +48,7 @@ const perguntas = {
   jsonLd={[organization, aplicativo, perguntas]}
 >
   <Hero />
+  <Demonstracao />
   <Dores />
   <Tour />
   <Recursos />

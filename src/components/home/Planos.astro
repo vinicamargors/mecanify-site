@@ -1,144 +1,46 @@
 ---
-import Botao from '../Botao.astro';
-import { precoAnualMensal } from '../../lib/precos';
 import { site } from '../../site.config';
+const api = import.meta.env.PUBLIC_PLANOS_API_URL || '/api/planos';
 ---
-
-<section id="planos" data-periodo="mensal" class="mx-auto max-w-6xl space-y-12 px-4 py-16 md:py-24">
-  <div class="space-y-4 text-center">
-    <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Investimento transparente</p>
-    <h2 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Planos para cada tamanho de oficina</h2>
-    <p class="mx-auto max-w-xl text-base text-ink-muted">
-      Todos começam com 30 dias grátis, com tudo do Pátio Pro liberado. Sem cartão e sem fidelidade.
-    </p>
-
-    <div class="pt-2">
-      <div
-        role="radiogroup"
-        aria-label="Período de cobrança"
-        data-toggle-periodo
-        class="inline-flex items-center gap-1 rounded-full bg-surface p-1.5 ring-1 ring-white/10"
-      >
-        <button
-          type="button"
-          role="radio"
-          aria-checked="true"
-          data-periodo-valor="mensal"
-          tabindex="0"
-          class="min-h-11 rounded-full px-5 text-sm font-medium text-ink-muted transition-all hover:text-ink aria-checked:bg-brand aria-checked:font-semibold aria-checked:text-on-brand aria-checked:shadow-[0_4px_16px_rgb(var(--c-brand)/0.35)]"
-        >
-          Mensal
-        </button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked="false"
-          data-periodo-valor="anual"
-          tabindex="-1"
-          class="group inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-ink-muted transition-all hover:text-ink aria-checked:bg-brand aria-checked:font-semibold aria-checked:text-on-brand aria-checked:shadow-[0_4px_16px_rgb(var(--c-brand)/0.35)]"
-        >
-          <span>Anual</span>
-          <span class="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-ink ring-1 ring-brand/30 group-aria-checked:bg-on-brand/15 group-aria-checked:text-on-brand group-aria-checked:ring-on-brand/20">
-            2 meses grátis
-          </span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid items-stretch gap-6 lg:grid-cols-3">
-    {
-      site.planos.map((p) => (
-        <article
-          class:list={[
-            'relative flex flex-col gap-6 rounded-3xl p-7 transition-transform',
-            p.destaque
-              ? 'bg-[radial-gradient(120%_80%_at_50%_0%,rgb(var(--c-brand)/0.16),transparent_65%)] bg-muted shadow-[0_24px_80px_-24px_rgb(var(--c-brand)/0.35)] ring-2 ring-brand lg:-translate-y-2'
-              : 'bg-gradient-to-b from-white/[0.035] to-surface ring-1 ring-white/[0.08]',
-          ]}
-        >
-          <header class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-semibold text-ink">{p.nome}</h3>
-              {p.destaque && (
-                <span class="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-on-brand shadow-sm">
-                  Mais escolhido
-                </span>
-              )}
-            </div>
-            <p class="text-sm text-ink-muted">{p.paraQuem}</p>
-          </header>
-
-          <div class="border-y border-white/[0.07] py-5 tabular-nums">
-            <p class="preco-mensal flex items-baseline gap-1.5">
-              <span class="text-4xl font-semibold tracking-tight text-ink sm:text-[2.65rem]">{`R$ ${p.mensal}`}</span>
-              <span class="text-sm text-ink-muted">/mês</span>
-            </p>
-            <p class="preco-anual flex items-baseline gap-1.5">
-              <span class="text-4xl font-semibold tracking-tight text-ink sm:text-[2.65rem]">{`R$ ${precoAnualMensal(p.mensal)}`}</span>
-              <span class="text-sm text-ink-muted">/mês no anual</span>
-            </p>
-            <p class="preco-anual mt-1.5 text-sm font-medium text-brand-ink">2 meses grátis: pague 10, use 12</p>
-          </div>
-
-          <ul class="flex-1 space-y-3 text-sm text-ink">
-            {
-              p.itens.map((i) => (
-                <li class="flex items-start gap-2.5">
-                  <span aria-hidden="true" class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs text-brand-ink">
-                    ✓
-                  </span>
-                  <span class="leading-relaxed">{i}</span>
-                </li>
-              ))
-            }
-          </ul>
-
-          <Botao
-            cadastro
-            origem={`planos-${p.id}`}
-            variante={p.destaque ? 'primario' : 'secundario'}
-            class="h-12 w-full"
-          >
-            Testar 30 dias grátis
-          </Botao>
-        </article>
-      ))
-    }
-  </div>
+<section id="planos" class="mx-auto max-w-6xl px-4 py-20" data-api={api} data-cadastro={site.urls.cadastro}>
+  <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Planos para cada tamanho de oficina</h2>
+  <p class="mt-4 max-w-2xl text-ink-muted">Conheça os planos disponíveis para a sua oficina.</p>
+  <p data-status role="status" class="mt-8 text-ink-muted">Consultando os planos disponíveis…</p>
+  <div data-lista class="mt-8 grid gap-5 md:grid-cols-3"></div>
 </section>
-
-<style>
-  #planos[data-periodo='mensal'] .preco-anual,
-  #planos[data-periodo='anual'] .preco-mensal {
-    display: none;
-  }
-</style>
-
 <script>
-  import { track } from '../../lib/rastreio';
-
-  const secao = document.getElementById('planos');
-  const grupo = secao?.querySelector<HTMLElement>('[data-toggle-periodo]');
-  if (secao && grupo) {
-    const radios = Array.from(grupo.querySelectorAll<HTMLButtonElement>('[role=radio]'));
-    const escolher = (i: number, foco = false) => {
-      radios.forEach((r, j) => {
-        r.setAttribute('aria-checked', String(i === j));
-        r.tabIndex = i === j ? 0 : -1;
+type Plano = { nome: string; descricao?: string | null; valor_mensal: number; valor_anual?: number | null; dias_gratis: number; max_funcionarios?: number | null; };
+const section = document.querySelector<HTMLElement>('#planos');
+if (section) {
+  const status = section.querySelector<HTMLElement>('[data-status]')!;
+  const lista = section.querySelector<HTMLElement>('[data-lista]')!;
+  const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const carregar = async () => {
+    try {
+      if (!section.dataset.api) throw new Error('Catálogo indisponível');
+      const response = await fetch(section.dataset.api, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('Catálogo indisponível');
+      const planos: Plano[] = await response.json();
+      if (!Array.isArray(planos) || !planos.length) throw new Error('Catálogo indisponível');
+      const cards = planos.map((plano) => {
+        if (!plano.nome || !Number.isFinite(Number(plano.valor_mensal))) throw new Error('Catálogo inválido');
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl bg-surface p-7 ring-1 ring-white/10';
+        const title = document.createElement('h3'); title.className = 'text-xl font-semibold'; title.textContent = plano.nome;
+        const description = document.createElement('p'); description.className = 'mt-3 min-h-12 text-sm text-ink-muted'; description.textContent = plano.descricao || 'Gestão para sua oficina.';
+        const price = document.createElement('p'); price.className = 'mt-6 text-3xl font-semibold'; price.textContent = money.format(Number(plano.valor_mensal)) + ' / mês';
+        const annual = document.createElement('p'); annual.className = 'mt-2 text-sm text-ink-muted'; annual.textContent = plano.valor_anual == null ? '' : money.format(Number(plano.valor_anual)) + ' por ano';
+        const limit = document.createElement('p'); limit.className = 'mt-6 text-sm text-ink-muted'; limit.textContent = plano.max_funcionarios == null ? 'Funcionários ilimitados' : 'Até ' + plano.max_funcionarios + ' funcionários';
+        const button = document.createElement('a'); button.className = 'mt-6 flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 font-semibold text-on-brand'; button.href = section.dataset.cadastro || '/'; button.textContent = 'Testar grátis';
+        card.append(title, description, price, annual, limit, button); return card;
       });
-      secao.dataset.periodo = radios[i].dataset.periodoValor;
-      if (secao.dataset.periodo === 'anual') track('plano_toggle_anual');
-      if (foco) radios[i].focus();
-    };
-    radios.forEach((r, i) => r.addEventListener('click', () => escolher(i)));
-    grupo.addEventListener('keydown', (e) => {
-      const i = radios.findIndex((r) => r === document.activeElement);
-      if (i < 0) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') escolher((i + 1) % radios.length, true);
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') escolher((i - 1 + radios.length) % radios.length, true);
-      else return;
-      e.preventDefault();
-    });
-  }
+      lista.replaceChildren(...cards); status.textContent = '';
+    } catch {
+      lista.replaceChildren(); status.textContent = 'Não foi possível consultar os planos agora. Entre em contato para conhecer os valores.';
+    }
+  };
+  carregar();
+  window.setInterval(() => { if (!document.hidden) carregar(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) carregar(); });
+}
 </script>
