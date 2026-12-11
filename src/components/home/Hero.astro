@@ -21,6 +21,7 @@ const atalhos = [
         <Botao cadastro origem="hero" class="h-12 px-6">Testar 30 dias grátis</Botao>
         <Botao href="#recursos" variante="secundario" class="h-12 px-6">Conhecer os recursos</Botao>
       </div>
+      <a class="fiscal-link" href="#emissao-fiscal">Emissão de NF-e e NFS-e <span aria-hidden="true">↘</span></a>
     </div>
     <picture class="radar">
       <source media="(max-width: 767px)" srcset={radarMobile.src} width={radarMobile.width} height={radarMobile.height} />
@@ -37,6 +38,18 @@ const atalhos = [
   </nav>
 </div>
 <Tour />
+<section id="emissao-fiscal" class="fiscal" aria-labelledby="titulo-fiscal">
+  <div>
+    <h2 id="titulo-fiscal">NF-e e NFS-e direto da ordem de serviço</h2>
+    <p>Use os itens da ordem para preparar as notas, com as peças separadas da mão de obra.</p>
+    <Botao href="/planos" variante="secundario">Ver planos com emissão fiscal</Botao>
+  </div>
+  <dl>
+    <div><dt>NF-e</dt><dd>Nota fiscal de produtos para as peças.</dd></div>
+    <div><dt>NFS-e</dt><dd>Nota fiscal de serviços para a mão de obra.</dd></div>
+  </dl>
+  <p class="fiscal-note">Recurso dos planos PRO e ULTRA. A emissão depende da habilitação fiscal da oficina.</p>
+</section>
 <div class="office">
   <section id="patio" class="workflow">
     <div>
@@ -56,6 +69,13 @@ const atalhos = [
   h2 { font-size: clamp(2.25rem, 4.2vw, 3.8rem); }
   p { max-width: 46ch; margin-block: 1.25rem 1.75rem; color: #c4c1ba; line-height: 1.65; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .fiscal-link { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .4rem; margin-top: .5rem; color: #f5b65b; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .fiscal { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 1.5rem 3rem; max-width: 70rem; margin: 0 auto 3rem; padding: clamp(1.5rem, 5vw, 3rem); background: #1d1d1c; border-block-start: 2px solid #f5a524; scroll-margin-top: 5rem; }
+  .fiscal h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .fiscal dl div { border-bottom: 1px solid #454340; padding-block: .85rem; }
+  .fiscal dt { font-size: 1.25rem; font-weight: 700; color: #f5b65b; }
+  .fiscal dd { color: #c4c1ba; }
+  .fiscal .fiscal-note { grid-column: 1 / -1; max-width: none; margin: 0; font-size: .875rem; }
   .radar { display: block; overflow: hidden; border: 1px solid #454340; border-radius: .9rem; }
   .radar img, .workflow img { display: block; width: 100%; height: auto; }
   .office { background: #f6f4ee; color: #171716; }
@@ -67,6 +87,7 @@ const atalhos = [
   .workflow p { color: #57544e; }
   .workflow img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 82% center; border-radius: .9rem; }
   @media (max-width: 767px) {
+    .fiscal { grid-template-columns: minmax(0, 1fr); margin-inline: 1.25rem; }
     .hero-grid, .workflow { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .radar { max-height: 24rem; }
     .radar img { height: min(24rem, 100vw); object-fit: cover; object-position: top; }
