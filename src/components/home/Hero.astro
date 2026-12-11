@@ -1,13 +1,14 @@
 ---
 import Botao from '../Botao.astro';
+import Tour from './Tour.astro';
 import radarDesktop from '../../assets/telas/radar-1440.avif';
 import radarMobile from '../../assets/telas/radar-390.avif';
 
 const atalhos = [
-  { titulo: 'Controle do pátio', texto: 'Veja a etapa de cada carro.', href: '#patio' },
-  { titulo: 'Ordens de serviço', texto: 'Do orçamento à entrega.', href: '/ordem-de-servico-para-oficina' },
-  { titulo: 'Estoque de peças', texto: 'Acompanhe o consumo de peças.', href: '/estoque-para-oficina' },
-  { titulo: 'Gestão financeira', texto: 'Acompanhe o caixa da oficina.', href: '#telas' },
+  { titulo: 'Controle do pátio', texto: 'Veja a etapa de cada carro.', tela: 'radar' },
+  { titulo: 'Ordens de serviço', texto: 'Do orçamento à entrega.', tela: 'ordens' },
+  { titulo: 'Estoque de peças', texto: 'Acompanhe o consumo de peças.', tela: 'estoque' },
+  { titulo: 'Gestão financeira', texto: 'Acompanhe o caixa da oficina.', tela: 'financeiro' },
 ];
 ---
 
@@ -30,10 +31,13 @@ const atalhos = [
 
 <div id="recursos" class="office">
   <nav aria-label="Recursos do Mecanify" class="shortcuts">
-    {atalhos.map(({ titulo, texto, href }) => (
-      <a href={href}><strong>{titulo}</strong><span>{texto}</span></a>
+    {atalhos.map(({ titulo, texto, tela }) => (
+      <a href={`#tour-painel-${tela}`} data-tour-atalho={tela}><strong>{titulo}</strong><span>{texto}</span></a>
     ))}
   </nav>
+</div>
+<Tour />
+<div class="office">
   <section id="patio" class="workflow">
     <div>
       <h2>Veja o que está parado no pátio.</h2>
@@ -57,7 +61,7 @@ const atalhos = [
   .office { background: #f6f4ee; color: #171716; }
   .shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 76rem; margin-inline: auto; padding: 1.5rem clamp(1.25rem, 4vw, 3rem); }
   .shortcuts a { display: grid; gap: .3rem; border-inline-start: 3px solid #d78b16; padding: .25rem .8rem; }
-  .shortcuts a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .shortcuts a:hover strong, .shortcuts a[aria-current] strong { text-decoration: underline; text-underline-offset: .2em; }
   .shortcuts span { color: #57544e; font-size: .875rem; }
   .workflow { border-top: 1px solid #dedad0; }
   .workflow p { color: #57544e; }

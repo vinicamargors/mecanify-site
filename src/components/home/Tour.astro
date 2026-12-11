@@ -50,7 +50,7 @@ const telas = [
 ] as const;
 ---
 
-<section id="telas" class="mx-auto max-w-6xl space-y-10 px-4 py-16 md:py-24">
+<section id="telas" class="mx-auto max-w-6xl scroll-mt-16 space-y-8 px-4 py-10 md:py-14">
   <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
     <div class="max-w-2xl space-y-2.5">
       <p class="text-xs font-semibold uppercase tracking-widest text-brand-ink">Veja o sistema por dentro</p>
@@ -138,6 +138,7 @@ const telas = [
   if (secao) {
     const abas = Array.from(secao.querySelectorAll<HTMLButtonElement>('[role=tab]'));
     const paineis = Array.from(secao.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const atalhos = document.querySelectorAll<HTMLAnchorElement>('[data-tour-atalho]');
 
     const selecionar = (i: number, foco = false) => {
       abas.forEach((a, j) => {
@@ -146,10 +147,30 @@ const telas = [
         a.tabIndex = ativa ? 0 : -1;
         paineis[j].hidden = !ativa;
       });
+      atalhos.forEach((atalho) => {
+        if (atalho.hash === '#' + paineis[i].id) atalho.setAttribute('aria-current', 'true');
+        else atalho.removeAttribute('aria-current');
+      });
       if (foco) abas[i].focus();
     };
 
     abas.forEach((a, i) => a.addEventListener('click', () => selecionar(i)));
+    const abrirPeloFragmento = () => {
+      const index = paineis.findIndex((painel) => '#' + painel.id === location.hash);
+      if (index === -1) return;
+      selecionar(index);
+      secao.scrollIntoView();
+    };
+    selecionar(0);
+    abrirPeloFragmento();
+    window.addEventListener('hashchange', abrirPeloFragmento);
+    atalhos.forEach((atalho) => atalho.addEventListener('click', (event) => {
+      if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey &&
+          !event.altKey && location.hash === atalho.hash) {
+        event.preventDefault();
+        abrirPeloFragmento();
+      }
+    }));
     secao.addEventListener('keydown', (e) => {
       const i = abas.findIndex((a) => a === document.activeElement);
       if (i < 0) return;
