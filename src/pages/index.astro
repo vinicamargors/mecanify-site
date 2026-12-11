@@ -1,8 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
-import Demonstracao from '../components/home/Demonstracao.astro';
-import Dores from '../components/home/Dores.astro';
 import Tour from '../components/home/Tour.astro';
 import Recursos from '../components/home/Recursos.astro';
 import Planos from '../components/home/Planos.astro';
@@ -42,14 +40,12 @@ const perguntas = {
 ---
 
 <Base
-  titulo="Mecanify: sistema para oficina mecânica"
+  titulo="Sistema para oficinas mecânicas | Mecanify"
   descricao="Ordens de serviço, pátio, estoque, caixa e equipe em um só lugar. Teste o Mecanify 30 dias grátis, sem cartão e sem fidelidade."
   caminho="/"
   jsonLd={[organization, aplicativo, perguntas]}
 >
   <Hero />
-  <Demonstracao />
-  <Dores />
   <Tour />
   <Recursos />
   <Planos />

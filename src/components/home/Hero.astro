@@ -1,35 +1,74 @@
 ---
 import Botao from '../Botao.astro';
-import SeloTeste from '../SeloTeste.astro';
+import radarDesktop from '../../assets/telas/radar-1440.avif';
+import radarMobile from '../../assets/telas/radar-390.avif';
+
+const atalhos = [
+  { titulo: 'Controle do pátio', texto: 'Veja a etapa de cada carro.', href: '#patio' },
+  { titulo: 'Ordens de serviço', texto: 'Do orçamento à entrega.', href: '/ordem-de-servico-para-oficina' },
+  { titulo: 'Estoque de peças', texto: 'Acompanhe o consumo de peças.', href: '/estoque-para-oficina' },
+  { titulo: 'Gestão financeira', texto: 'Acompanhe o caixa da oficina.', href: '#telas' },
+];
 ---
 
-<section class="hero-oficina">
-  <img class="hero-foto" src="/oficina-hero.webp" alt="" width="1774" height="887" fetchpriority="high" />
-  <div class="hero-conteudo">
-    <h1>Sistema para oficinas mecânicas</h1>
-    <p>Organize ordens de serviço, envie orçamentos pelo WhatsApp e controle o estoque em um só lugar.</p>
-    <div class="hero-acoes">
-      <Botao cadastro origem="hero" class="h-12 px-6">Testar 30 dias grátis</Botao>
-      <Botao href="#demonstracao" variante="secundario" class="h-12 px-6">Ver o sistema por dentro</Botao>
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Você sabe em que etapa está cada carro?</h1>
+      <p>O Mecanify é um sistema para oficinas mecânicas. Veja o que espera aprovação, o que está no elevador e o que já pode ser entregue.</p>
+      <div class="actions">
+        <Botao cadastro origem="hero" class="h-12 px-6">Testar 30 dias grátis</Botao>
+        <Botao href="#recursos" variante="secundario" class="h-12 px-6">Conhecer os recursos</Botao>
+      </div>
     </div>
-    <SeloTeste />
+    <picture class="radar">
+      <source media="(max-width: 767px)" srcset={radarMobile.src} width={radarMobile.width} height={radarMobile.height} />
+      <img src={radarDesktop.src} width={radarDesktop.width} height={radarDesktop.height} alt="Tela do Radar do Pátio do Mecanify com veículos agrupados por etapa do serviço" fetchpriority="high" />
+    </picture>
   </div>
 </section>
 
+<div id="recursos" class="office">
+  <nav aria-label="Recursos do Mecanify" class="shortcuts">
+    {atalhos.map(({ titulo, texto, href }) => (
+      <a href={href}><strong>{titulo}</strong><span>{texto}</span></a>
+    ))}
+  </nav>
+  <section id="patio" class="workflow">
+    <div>
+      <h2>Veja o que está parado no pátio.</h2>
+      <p>Confira quais carros aguardam aprovação ou peças e quais já podem ser entregues. Quem está no balcão acompanha o andamento sem precisar sair para conferir o carro.</p>
+      <Botao href="#telas" variante="secundario" class="h-12 px-6">Ver telas do Mecanify</Botao>
+    </div>
+    <img src="/oficina-hero.webp" width="1774" height="887" alt="Mecânico consulta um tablet ao lado de um carro na oficina" loading="lazy" decoding="async" />
+  </section>
+</div>
+
 <style>
-  .hero-oficina { position: relative; min-height: min(720px, 82vh); display: flex; align-items: center; overflow: hidden; background: #111214; }
-  .hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
-  .hero-oficina::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,13,14,.97) 0%, rgba(12,13,14,.78) 37%, transparent 75%); }
-  .hero-conteudo { position: relative; z-index: 1; width: min(72rem, 100%); margin: auto; padding: 6rem 1rem; }
-  h1 { max-width: 620px; font-size: clamp(2.8rem, 5.8vw, 5.4rem); font-weight: 650; line-height: 1.03; letter-spacing: -.045em; color: #fff; }
-  p { max-width: 490px; margin: 1.5rem 0; color: #e1dfda; font-size: 1.125rem; line-height: 1.6; }
-  .hero-acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.5rem; }
+  .hero { background: #111214; color: #fff; }
+  .hero-grid, .workflow { display: grid; grid-template-columns: 0.93fr 1.07fr; align-items: center; gap: clamp(2rem, 4vw, 4rem); max-width: 76rem; margin-inline: auto; padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 4vw, 3rem); }
+  h1, h2 { font-weight: 680; line-height: 1.06; letter-spacing: -.055em; text-wrap: balance; }
+  h1 { font-size: clamp(2.65rem, 5vw, 4.6rem); }
+  h2 { font-size: clamp(2.25rem, 4.2vw, 3.8rem); }
+  p { max-width: 46ch; margin-block: 1.25rem 1.75rem; color: #c4c1ba; line-height: 1.65; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .radar { display: block; overflow: hidden; border: 1px solid #454340; border-radius: .9rem; }
+  .radar img, .workflow img { display: block; width: 100%; height: auto; }
+  .office { background: #f6f4ee; color: #171716; }
+  .shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 76rem; margin-inline: auto; padding: 1.5rem clamp(1.25rem, 4vw, 3rem); }
+  .shortcuts a { display: grid; gap: .3rem; border-inline-start: 3px solid #d78b16; padding: .25rem .8rem; }
+  .shortcuts a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .shortcuts span { color: #57544e; font-size: .875rem; }
+  .workflow { border-top: 1px solid #dedad0; }
+  .workflow p { color: #57544e; }
+  .workflow img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 82% center; border-radius: .9rem; }
   @media (max-width: 767px) {
-    .hero-oficina { display: block; min-height: 0; padding-bottom: 19rem; }
-    .hero-foto { inset: auto 0 0; height: 22rem; object-position: 73% center; }
-    .hero-oficina::after { background: linear-gradient(180deg, #111214 0%, #111214 53%, transparent 83%); }
-    .hero-conteudo { padding: 4rem 1.25rem 0; }
-    h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
-    p { font-size: 1rem; }
+    .hero-grid, .workflow { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .radar { max-height: 24rem; }
+    .radar img { height: min(24rem, 100vw); object-fit: cover; object-position: top; }
+    .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 380px) {
+    .actions { display: grid; }
   }
 </style>
