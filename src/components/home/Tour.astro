@@ -1,5 +1,6 @@
 ---
 import Tela from '../Tela.astro';
+import JornadaFiscal from './JornadaFiscal.astro';
 
 const telas = [
   {
@@ -39,6 +40,14 @@ const telas = [
     pontos: ['Lucro líquido e margem do período', 'Contas pendentes e vencidas', 'Exportação simples em CSV'],
   },
   {
+    id: 'fiscal',
+    rotulo: 'Notas fiscais',
+    alt: '',
+    titulo: 'Emissão de NF-e e NFS-e pela ordem de serviço',
+    texto: 'Da OS finalizada à consulta dos documentos, veja como o Mecanify separa peças e mão de obra na emissão.',
+    pontos: [],
+  },
+  {
     id: 'equipe',
     rotulo: 'Equipe',
     alt: 'Equipe e RH',
@@ -58,7 +67,7 @@ const telas = [
         Tudo da oficina, no computador do balcão e no celular do pátio
       </h2>
       <p class="text-base text-ink-muted">
-        Alterne entre os módulos abaixo para ver cada tela real do Mecanify em funcionamento.
+        Escolha um módulo para explorar as telas do Mecanify.
       </p>
     </div>
 
@@ -66,7 +75,7 @@ const telas = [
       data-tour-controles
       role="tablist"
       aria-label="Telas do sistema"
-      class="inline-flex flex-wrap gap-1 self-start rounded-full bg-surface p-1.5 ring-1 ring-white/10 lg:shrink-0 lg:flex-nowrap"
+      class="inline-flex flex-wrap gap-1 self-start rounded-2xl bg-surface p-1.5 ring-1 ring-white/10"
     >
       {
         telas.map((t, i) => (
@@ -96,6 +105,7 @@ const telas = [
           hidden={i !== 0}
           class="space-y-6 rounded-3xl bg-gradient-to-b from-white/[0.04] to-surface/90 p-5 ring-1 ring-white/[0.08] sm:p-8"
         >
+          {t.id === 'fiscal' ? <JornadaFiscal titulo={t.titulo} descricao={t.texto} /> : <>
           <div class="grid gap-6 border-b border-white/[0.06] pb-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div class="space-y-2">
               <h3 class="text-xl font-semibold text-ink sm:text-2xl">{t.titulo}</h3>
@@ -115,6 +125,7 @@ const telas = [
             <Tela tela={t.id} largura={1440} prioridade={i === 0} alt={`${t.alt} no computador`} class="w-full" />
             <Tela tela={t.id} largura={390} alt={`${t.alt} no celular`} class="mx-auto w-52 sm:w-56" />
           </div>
+          </>}
         </div>
       ))
     }
@@ -156,7 +167,8 @@ const telas = [
 
     abas.forEach((a, i) => a.addEventListener('click', () => selecionar(i)));
     const abrirPeloFragmento = () => {
-      const index = paineis.findIndex((painel) => '#' + painel.id === location.hash);
+      const destino = location.hash === '#emissao-fiscal' ? '#tour-painel-fiscal' : location.hash;
+      const index = paineis.findIndex((painel) => '#' + painel.id === destino);
       if (index === -1) return;
       selecionar(index);
       secao.scrollIntoView();

@@ -1,0 +1,63 @@
+---
+import ordem from '../../assets/telas/fiscal-os-390.webp';
+import revisao from '../../assets/telas/fiscal-revisao-390.webp';
+import notas from '../../assets/telas/fiscal-notas-390.webp';
+
+const { titulo, descricao } = Astro.props;
+const etapas = [
+  { titulo: 'Abrir a emissão na OS', descricao: 'Na ordem finalizada, clique em Emitir NF.', imagem: ordem, alt: 'Ordem de serviço finalizada com a ação Emitir NF.' },
+  { titulo: 'Revisar NF-e e NFS-e', descricao: 'Confira os valores e escolha quais notas emitir. As peças entram na NF-e e a mão de obra na NFS-e.', imagem: revisao, alt: 'Janela de emissão com NF-e de peças e NFS-e de mão de obra, cada uma com seu valor.' },
+  { titulo: 'Consultar as notas', descricao: 'Confira o status da emissão e acesse o PDF e o XML quando estiverem disponíveis.', imagem: notas, alt: 'Resultado da demonstração com as duas notas e as ações para abrir PDF e baixar XML.' },
+];
+---
+
+<div data-jornada-fiscal id="emissao-fiscal" class="space-y-6">
+  <header class="space-y-2 border-b border-white/10 pb-5">
+    <h3 class="text-xl font-semibold text-ink sm:text-2xl">{titulo}</h3>
+    <p class="max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">{descricao}</p>
+  </header>
+  <div class="grid items-start gap-5 sm:grid-cols-[1fr_minmax(0,390px)]">
+    <div class="space-y-3">
+      <div hidden data-controles-fiscais role="group" aria-label="Etapas da emissão">
+        {etapas.map((etapa, i) => (
+          <button type="button" aria-controls={`fiscal-etapa-${i}`} aria-pressed={i === 0}>
+            <span class="numero" aria-hidden="true">{i + 1}</span> {etapa.titulo}
+          </button>
+        ))}
+      </div>
+      <p class="text-sm text-ink-muted">Capturas do Mecanify com dados de demonstração.</p>
+    </div>
+    <div class="min-w-0">
+      {etapas.map(({ imagem, titulo, descricao, alt }, i) => (
+        <figure id={`fiscal-etapa-${i}`} class="mx-auto max-w-[390px]">
+          <img src={imagem.src} width={imagem.width} height={imagem.height} alt={alt} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-white/15" />
+          <figcaption class="mt-3 text-sm leading-relaxed text-ink-muted"><strong class="text-ink">{titulo}.</strong> {descricao}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <p class="border-t border-white/10 pt-4 text-sm text-ink-muted">Recurso dos <a href="/planos" class="text-brand-ink underline underline-offset-4">planos PRO e ULTRA</a>, sujeito à habilitação fiscal.</p>
+</div>
+
+<style>
+  [data-controles-fiscais]:not([hidden]) { display: grid; gap: .5rem; }
+  button { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; width: 100%; border-radius: .65rem; padding: .55rem .75rem; background: rgb(var(--c-canvas)); text-align: left; }
+  button[aria-pressed='true'] { box-shadow: inset 3px 0 rgb(var(--c-brand)); color: rgb(var(--c-brand-ink)); }
+  .numero { font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  const jornada = document.querySelector('[data-jornada-fiscal]');
+  if (jornada) {
+    const controles = jornada.querySelector<HTMLElement>('[data-controles-fiscais]')!;
+    const botoes = [...controles.querySelectorAll('button')];
+    const etapas = [...jornada.querySelectorAll('figure')];
+    const selecionar = (index: number) => {
+      etapas.forEach((etapa, i) => { etapa.hidden = i !== index; });
+      botoes.forEach((botao, i) => botao.setAttribute('aria-pressed', String(i === index)));
+    };
+    selecionar(0);
+    controles.hidden = false;
+    botoes.forEach((botao, i) => botao.addEventListener('click', () => selecionar(i)));
+  }
+</script>
