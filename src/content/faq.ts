@@ -1,4 +1,4 @@
-export type Pergunta = { pergunta: string; resposta: string };
+export type Pergunta = { pergunta: string; resposta: string; catalogo?: 'usuarios' };
 
 export const faq: Pergunta[] = [
   {
@@ -26,6 +26,7 @@ export const faq: Pergunta[] = [
   },
   {
     pergunta: 'Quantos usuários posso ter?',
-    resposta: 'O Bancada tem 1 usuário (o dono), o Pátio Pro até 5 e o Oficina Full usuários ilimitados.',
+    resposta: 'O limite de usuários varia por plano. Consulte a comparação de planos para ver os limites atuais.',
+    catalogo: 'usuarios',
   },
 ];

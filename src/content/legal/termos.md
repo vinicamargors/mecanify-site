@@ -14,7 +14,7 @@ O Mecanify é um sistema de gestão para oficinas mecânicas (ordens de serviço
 ## Teste grátis de 30 dias
 
 - O teste dura 30 dias, **sem cartão de crédito** e **sem fidelidade**.
-- Durante o teste, todos os recursos do plano Pátio Pro ficam liberados.
+- Os recursos disponíveis durante o teste são informados no cadastro.
 - Ao fim do teste, os dados cadastrados **não são apagados**. A conta fica disponível para consulta e você escolhe um plano para voltar a registrar novas operações.
 
 ## Planos e preços

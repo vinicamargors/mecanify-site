@@ -15,7 +15,7 @@ npm run e2e      # testes de navegador (precisa de build)
 | Item | Onde editar | Exemplo |
 |---|---|---|
 | WhatsApp e e-mail | `src/site.config.ts` → `contato` | `whatsapp: '5511976608449'` |
-| Preços e itens dos planos | `src/site.config.ts` → `planos` | `mensal: 197` |
+| Preços, limites e recursos dos planos | Catálogo público da API do Mecanify (`/api/planos`) | `valor_mensal`, `max_funcionarios`, `recursos` |
 | Google Analytics 4 | variável `PUBLIC_GA4_ID` na Vercel (Settings → Environment Variables) | `G-XXXXXXXXXX` |
 | Meta Pixel | `PUBLIC_META_PIXEL_ID` | `123456789012345` |
 | Google Ads | `PUBLIC_GOOGLE_ADS_ID` e `PUBLIC_GOOGLE_ADS_CONVERSION_LABEL` | `AW-1234567890` / `AbC-D_efG-h12` |

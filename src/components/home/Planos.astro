@@ -108,11 +108,25 @@ if (section) {
         return card;
       });
       lista.replaceChildren(...cards);
+      document.querySelectorAll('[data-catalogo="usuarios"]').forEach((element) => {
+        element.textContent = planos.map((plano) => plano.max_funcionarios == null
+          ? `${plano.nome}: usuários ilimitados.`
+          : `${plano.nome}: até ${plano.max_funcionarios} usuários.`).join(' ');
+      });
+      const planosFiscais = planos.filter((plano) => plano.recursos?.emissao_nfe).map((plano) => plano.nome);
+      document.querySelectorAll('[data-catalogo="fiscal"]').forEach((element) => {
+        element.textContent = planosFiscais.length
+          ? `Emissão disponível em ${new Intl.ListFormat('pt-BR').format(planosFiscais)}.`
+          : 'Nenhum plano do catálogo oferece emissão fiscal no momento.';
+      });
       status.hidden = true;
       catalogoAtual = catalogo;
     } catch {
       lista.replaceChildren();
       catalogoAtual = '';
+      document.querySelectorAll('[data-catalogo]').forEach((element) => {
+        element.textContent = 'Consulte a comparação de planos para ver a disponibilidade atual.';
+      });
       status.hidden = false;
       status.textContent = 'Não foi possível consultar os planos agora. Entre em contato para conhecer os valores.';
     } finally {
