@@ -2,41 +2,111 @@
 import { site } from '../../site.config';
 const api = import.meta.env.PUBLIC_PLANOS_API_URL || '/api/planos';
 ---
-<section id="planos" class="mx-auto max-w-6xl px-4 py-20" data-api={api} data-cadastro={site.urls.cadastro}>
+<section id="planos" class="mx-auto max-w-6xl px-4 py-20" data-api={api}>
   <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Planos para cada tamanho de oficina</h2>
-  <p class="mt-4 max-w-2xl text-ink-muted">Conheça os planos disponíveis para a sua oficina.</p>
+  <p class="mt-4 max-w-2xl text-ink-muted">Compare os recursos e escolha o plano para sua oficina.</p>
   <p data-status role="status" class="mt-8 text-ink-muted">Consultando os planos disponíveis…</p>
-  <div data-lista class="mt-8 grid gap-5 md:grid-cols-3"></div>
+  <div data-lista class="grid gap-6 lg:grid-cols-3"></div>
+  <template>
+    <article class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface">
+      <p data-selo hidden class="bg-brand px-6 py-2.5 text-center text-sm font-bold text-on-brand">Melhor custo-benefício</p>
+      <div class="flex flex-1 flex-col p-6">
+        <h3 data-nome class="text-2xl font-semibold tracking-tight text-ink"></h3>
+        <p data-descricao class="mt-2 text-sm leading-relaxed text-ink-muted lg:min-h-12"></p>
+        <p class="mt-5 flex flex-wrap items-baseline gap-x-2">
+          <span data-preco class="text-4xl font-semibold tracking-tight text-ink"></span>
+          <span class="text-sm text-ink-muted">/ mês</span>
+        </p>
+        <p data-anual class="mt-1 text-sm text-ink-muted"></p>
+        <ul data-recursos class="mb-6 mt-5 flex-1 list-disc space-y-2 border-t border-white/10 pl-5 pt-5 text-sm text-ink marker:text-brand"></ul>
+        <a href={site.urls.cadastro} class="flex min-h-11 items-center justify-center rounded-lg border border-white/20 px-4 py-2 text-center text-sm font-semibold text-ink hover:bg-muted">Testar grátis</a>
+      </div>
+    </article>
+  </template>
 </section>
+
+<style>
+  [data-lista]:not(:empty) { margin-top: 2rem; }
+  :global(#planos article[data-recomendado]) {
+    border-color: rgb(var(--c-brand));
+    box-shadow: 0 12px 32px rgb(var(--c-brand) / .12);
+  }
+  :global(#planos article[data-recomendado] a) {
+    border-color: transparent;
+    background: rgb(var(--c-brand));
+    color: rgb(var(--c-on-brand));
+  }
+  :global(#planos article[data-recomendado] a:hover) { background: rgb(var(--c-brand-hover)); }
+</style>
+
 <script>
-type Plano = { nome: string; descricao?: string | null; valor_mensal: number; valor_anual?: number | null; dias_gratis: number; max_funcionarios?: number | null; };
+type Plano = {
+  slug: string;
+  nome: string;
+  descricao?: string | null;
+  valor_mensal: number;
+  valor_anual?: number | null;
+  max_funcionarios?: number | null;
+  max_notas_mes?: number | null;
+  recursos?: { emissao_nfe?: boolean; bot_whatsapp?: boolean; ia_audio?: boolean };
+};
 const section = document.querySelector<HTMLElement>('#planos');
 if (section) {
   const status = section.querySelector<HTMLElement>('[data-status]')!;
   const lista = section.querySelector<HTMLElement>('[data-lista]')!;
+  const template = section.querySelector('template')!;
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  let catalogoAtual = '';
+  let carregando = false;
   const carregar = async () => {
+    if (carregando) return;
+    carregando = true;
     try {
       if (!section.dataset.api) throw new Error('Catálogo indisponível');
       const response = await fetch(section.dataset.api, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error('Catálogo indisponível');
       const planos: Plano[] = await response.json();
       if (!Array.isArray(planos) || !planos.length) throw new Error('Catálogo indisponível');
+      const catalogo = JSON.stringify(planos);
+      if (catalogoAtual === catalogo) return;
       const cards = planos.map((plano) => {
         if (!plano.nome || !Number.isFinite(Number(plano.valor_mensal))) throw new Error('Catálogo inválido');
-        const card = document.createElement('article');
-        card.className = 'rounded-2xl bg-surface p-7 ring-1 ring-white/10';
-        const title = document.createElement('h3'); title.className = 'text-xl font-semibold'; title.textContent = plano.nome;
-        const description = document.createElement('p'); description.className = 'mt-3 min-h-12 text-sm text-ink-muted'; description.textContent = plano.descricao || 'Gestão para sua oficina.';
-        const price = document.createElement('p'); price.className = 'mt-6 text-3xl font-semibold'; price.textContent = money.format(Number(plano.valor_mensal)) + ' / mês';
-        const annual = document.createElement('p'); annual.className = 'mt-2 text-sm text-ink-muted'; annual.textContent = plano.valor_anual == null ? '' : money.format(Number(plano.valor_anual)) + ' por ano';
-        const limit = document.createElement('p'); limit.className = 'mt-6 text-sm text-ink-muted'; limit.textContent = plano.max_funcionarios == null ? 'Funcionários ilimitados' : 'Até ' + plano.max_funcionarios + ' funcionários';
-        const button = document.createElement('a'); button.className = 'mt-6 flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 font-semibold text-on-brand'; button.href = section.dataset.cadastro || '/'; button.textContent = 'Testar grátis';
-        card.append(title, description, price, annual, limit, button); return card;
+        const card = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        const recomendado = plano.slug === 'pro';
+        card.toggleAttribute('data-recomendado', recomendado);
+        card.querySelector<HTMLElement>('[data-selo]')!.hidden = !recomendado;
+        card.querySelector('[data-nome]')!.textContent = plano.nome;
+        card.querySelector('[data-descricao]')!.textContent = plano.descricao || 'Gestão para sua oficina.';
+        card.querySelector('[data-preco]')!.textContent = money.format(Number(plano.valor_mensal));
+        const anual = card.querySelector<HTMLElement>('[data-anual]')!;
+        anual.hidden = plano.valor_anual == null;
+        if (plano.valor_anual != null) anual.textContent = money.format(Number(plano.valor_anual)) + ' por ano';
+        const recursos = [
+          plano.max_funcionarios == null ? 'Funcionários ilimitados' : `Até ${plano.max_funcionarios} funcionários`,
+        ];
+        if (plano.recursos?.emissao_nfe) {
+          const limite = plano.max_notas_mes;
+          recursos.push(limite && limite > 0 ? `NF-e e NFS-e: até ${limite} notas por mês` : 'Emissão de NF-e e NFS-e');
+        }
+        if (plano.recursos?.bot_whatsapp) recursos.push('Bot no WhatsApp');
+        if (plano.recursos?.ia_audio) recursos.push('IA de áudio');
+        card.querySelector('[data-recursos]')!.append(...recursos.map((recurso) => {
+          const item = document.createElement('li');
+          item.textContent = recurso;
+          return item;
+        }));
+        return card;
       });
-      lista.replaceChildren(...cards); status.textContent = '';
+      lista.replaceChildren(...cards);
+      status.hidden = true;
+      catalogoAtual = catalogo;
     } catch {
-      lista.replaceChildren(); status.textContent = 'Não foi possível consultar os planos agora. Entre em contato para conhecer os valores.';
+      lista.replaceChildren();
+      catalogoAtual = '';
+      status.hidden = false;
+      status.textContent = 'Não foi possível consultar os planos agora. Entre em contato para conhecer os valores.';
+    } finally {
+      carregando = false;
     }
   };
   carregar();
