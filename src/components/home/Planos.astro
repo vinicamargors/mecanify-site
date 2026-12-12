@@ -48,7 +48,13 @@ type Plano = {
   valor_anual?: number | null;
   max_funcionarios?: number | null;
   max_notas_mes?: number | null;
-  recursos?: { emissao_nfe?: boolean; bot_whatsapp?: boolean; ia_audio?: boolean };
+  recursos?: {
+    bi_financeiro?: boolean;
+    ponto_gps?: boolean;
+    emissao_nfe?: boolean;
+    bot_whatsapp?: boolean;
+    ia_audio?: boolean;
+  };
 };
 const section = document.querySelector<HTMLElement>('#planos');
 if (section) {
@@ -76,7 +82,9 @@ if (section) {
         card.toggleAttribute('data-recomendado', recomendado);
         card.querySelector<HTMLElement>('[data-selo]')!.hidden = !recomendado;
         card.querySelector('[data-nome]')!.textContent = plano.nome;
-        card.querySelector('[data-descricao]')!.textContent = plano.descricao || 'Gestão para sua oficina.';
+        card.querySelector('[data-descricao]')!.textContent = plano.slug === 'basico'
+          ? 'Controle do pátio, ordens de serviço, clientes e estoque.'
+          : plano.descricao || 'Gestão para sua oficina.';
         card.querySelector('[data-preco]')!.textContent = money.format(Number(plano.valor_mensal));
         const anual = card.querySelector<HTMLElement>('[data-anual]')!;
         anual.hidden = plano.valor_anual == null;
@@ -84,6 +92,8 @@ if (section) {
         const recursos = [
           plano.max_funcionarios == null ? 'Funcionários ilimitados' : `Até ${plano.max_funcionarios} funcionários`,
         ];
+        if (plano.recursos?.bi_financeiro) recursos.push('Gestão financeira');
+        if (plano.recursos?.ponto_gps) recursos.push('RH: controle de ponto e escalas');
         if (plano.recursos?.emissao_nfe) {
           const limite = plano.max_notas_mes;
           recursos.push(limite && limite > 0 ? `NF-e e NFS-e: até ${limite} notas por mês` : 'Emissão de NF-e e NFS-e');
