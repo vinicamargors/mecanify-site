@@ -35,13 +35,23 @@ const etapas = [
     <div class="min-w-0">
       {etapas.map(({ imagem, titulo, descricao, alt }, i) => (
         <figure id={`fiscal-etapa-${i}`}>
-          <div class="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,230px)]">
-            <div class="hidden md:block">
+          <div class="grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
+            <div data-moldura="janela" class="hidden overflow-hidden rounded-2xl bg-sunken ring-1 ring-line-strong/60 shadow-[0_30px_90px_-30px_rgb(var(--c-brand)/0.35)] md:block">
+              <div class="flex h-8 items-center gap-1.5 bg-muted px-3" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+              </div>
               <a href={telasDesktop[i].src} aria-label={`Ampliar captura de desktop: ${titulo}`}>
-                <img src={telasDesktop[i].src} width={telasDesktop[i].width} height={telasDesktop[i].height} alt={`${alt} No computador.`} loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-white/15" />
+                <img src={telasDesktop[i].src} width={telasDesktop[i].width} height={telasDesktop[i].height} alt={`${alt} No computador.`} loading="lazy" decoding="async" class="block h-auto w-full" />
               </a>
             </div>
-            <img src={imagem.src} width={imagem.width} height={imagem.height} alt={`${alt} No celular.`} loading="lazy" decoding="async" class="mx-auto h-auto w-full max-w-[390px] rounded-xl border border-white/15" />
+            <div data-moldura="celular" class="relative mx-auto w-52 rounded-[2rem] bg-muted p-2 ring-1 ring-line-strong/70 shadow-[0_24px_70px_-24px_rgb(var(--c-brand)/0.4)] sm:w-56">
+              <span class="absolute left-1/2 top-3 z-10 h-1.5 w-12 -translate-x-1/2 rounded-full bg-sunken" aria-hidden="true"></span>
+              <div class="overflow-hidden rounded-[1.5rem]">
+                <img src={imagem.src} width={imagem.width} height={imagem.height} alt={`${alt} No celular.`} loading="lazy" decoding="async" class="block h-auto w-full" />
+              </div>
+            </div>
           </div>
           <figcaption class="mt-3 text-sm leading-relaxed text-ink-muted"><strong class="text-ink">{titulo}.</strong> {descricao}</figcaption>
         </figure>
