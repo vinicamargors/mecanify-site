@@ -3,41 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-#hero-poster[data-oculto] {
-  visibility: hidden;
-}
-
-/* Hero preso durante a sequência (só quando anima; ver data-hero-animado em Base.astro).
-   Desktop: o hero inteiro fica preso. Abaixo de 1024px: só o visual, logo abaixo do texto. */
-@media (min-width: 1024px) {
-  html[data-hero-animado] [data-hero-palco] {
-    height: 220vh;
-  }
-  html[data-hero-animado] [data-hero-fixo] {
-    position: sticky;
-    top: 4rem;
-    height: calc(100vh - 4rem);
-    display: flex;
-    align-items: center;
-  }
-}
-/* Celular: os aparelhos saem da área de propósito; a borda de baixo esmaece em vez de cortar reto. */
-@media (max-width: 767px) {
-  [data-fixo-visual] {
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  }
-}
-@media (max-width: 1023px) {
-  html[data-hero-animado] [data-palco-visual] {
-    height: 170vh;
-  }
-  html[data-hero-animado] [data-fixo-visual] {
-    position: sticky;
-    top: 4rem;
-  }
-}
-
 @layer base {
   [hidden] {
     display: none !important;
