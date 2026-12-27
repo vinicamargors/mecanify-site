@@ -90,8 +90,12 @@ if (section) {
         anual.hidden = plano.valor_anual == null;
         if (plano.valor_anual != null) anual.textContent = money.format(Number(plano.valor_anual)) + ' por ano';
         const recursos = [
-          plano.max_funcionarios == null ? 'Funcionários ilimitados' : `Até ${plano.max_funcionarios} funcionários`,
+          plano.max_funcionarios == null
+            ? 'Funcionários ilimitados'
+            : `Até ${plano.max_funcionarios} ${plano.max_funcionarios === 1 ? 'funcionário' : 'funcionários'}`,
         ];
+        // O catálogo só lista os extras dos planos maiores; o que já vem no Básico precisa aparecer aqui.
+        if (plano.slug === 'basico') recursos.push('Controle do pátio', 'Ordens de serviço', 'Clientes e veículos', 'Estoque de peças');
         if (plano.recursos?.bi_financeiro) recursos.push('Gestão financeira');
         if (plano.recursos?.ponto_gps) recursos.push('RH: controle de ponto e escalas');
         if (plano.recursos?.emissao_nfe) {
@@ -111,7 +115,7 @@ if (section) {
       document.querySelectorAll('[data-catalogo="usuarios"]').forEach((element) => {
         element.textContent = planos.map((plano) => plano.max_funcionarios == null
           ? `${plano.nome}: usuários ilimitados.`
-          : `${plano.nome}: até ${plano.max_funcionarios} usuários.`).join(' ');
+          : `${plano.nome}: até ${plano.max_funcionarios} ${plano.max_funcionarios === 1 ? 'usuário' : 'usuários'}.`).join(' ');
       });
       const planosFiscais = planos.filter((plano) => plano.recursos?.emissao_nfe).map((plano) => plano.nome);
       document.querySelectorAll('[data-catalogo="fiscal"]').forEach((element) => {

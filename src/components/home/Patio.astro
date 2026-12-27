@@ -1,0 +1,254 @@
+---
+import { ETAPAS, poseDaVaga } from './patio';
+
+// Dados de exemplo, os mesmos das telas de demonstração do sistema.
+const carros = [
+  { placa: 'QWE4R56', nome: 'Corolla XEi', servico: 'Revisão', valor: 'R$ 480,00', cor: '#e8e6e0', tipo: 'sedan', etapa: 0, vaga: 0 },
+  { placa: 'PQR3S45', nome: 'Civic EXL', servico: 'Freios', valor: 'R$ 860,00', cor: '#a8322a', tipo: 'sedan', etapa: 0, vaga: 2 },
+  { placa: 'DEF5G67', nome: 'Ranger XLS', servico: 'Embreagem', valor: 'R$ 3.120,00', cor: '#2f5f92', tipo: 'picape', etapa: 1, vaga: 1 },
+  { placa: 'BRA2E19', nome: 'Onix LT', servico: 'Suspensão', valor: 'R$ 1.290,50', cor: '#b9bec4', tipo: 'hatch', etapa: 2, vaga: 0 },
+  { placa: 'TUV6W78', nome: 'Strada Freedom', servico: 'Troca de óleo', valor: 'R$ 395,90', cor: '#e8e6e0', tipo: 'picape', etapa: 2, vaga: 1 },
+  { placa: 'XYZ1A23', nome: 'Kwid Zen', servico: 'Arrefecimento', valor: 'R$ 1.740,00', cor: '#d2622a', tipo: 'hatch', etapa: 3, vaga: 1 },
+];
+const linhas = [40, 160, 280, 400, 520, 640, 760];
+const inicial = carros[3];
+---
+
+<div class="patio" data-patio>
+  <svg viewBox="0 0 800 640" role="group" aria-label="Pátio de exemplo visto de cima. Escolha um carro para ver a etapa dele.">
+    <g class="faixas" aria-hidden="true">
+      {linhas.map((x) => <path d={`M${x} 48V238M${x} 402V592`} class:list={[x === 400 && 'divisa']} />)}
+      <path d="M40 48H760M40 592H760" />
+      <path d="M-60 320H860" class="pista" />
+      {/* Elevadores: duas colunas por vaga */}
+      {[100, 220, 340].map((x) => <path class="elevador" d={`M${x - 50} 470v50M${x + 50} 470v50`} />)}
+    </g>
+    <g class="etapas" aria-hidden="true">
+      {ETAPAS.map((e, i) => <text x={i % 2 ? 412 : 40} y={i < 2 ? 32 : 626} data-etapa={i}>{e.nome}</text>)}
+    </g>
+
+    {carros.map((c) => {
+      const p = poseDaVaga(c.etapa, c.vaga);
+      return (
+        <g
+          class="carro"
+          role="button"
+          tabindex="0"
+          aria-label={`${c.nome}, placa ${c.placa}: ${ETAPAS[c.etapa].frase}`}
+          data-etapa={c.etapa}
+          data-vaga={c.vaga}
+          data-placa={c.placa}
+          data-nome={c.nome}
+          data-servico={`${c.servico}, ${c.valor}`}
+          transform={`translate(${p.x} ${p.y})`}
+        >
+          <g class="corpo" transform={`rotate(${p.giro})`} style={`--cor:${c.cor}`}>
+            <rect class="foco" x="-50" y="-94" width="100" height="188" rx="26" />
+            <path class="sombra" d={c.tipo === 'hatch' ? 'M-42-60Q-40-85 0-87Q40-85 42-60V64Q40 83 0 84Q-40 83-42 64Z' : 'M-43-68Q-41-90 0-92Q41-90 43-68V72Q41 91 0 91Q-41 91-43 72Z'} />
+            <path class="roda" d="M-41-62v28M41-62v28M-41 36v28M41 36v28" />
+            <path class="lata" d="M-46-26l10-5v9zM46-26l-10-5v9z" />
+            {c.tipo === 'hatch'
+              ? <path class="lata" d="M-37-60Q-35-80 0-82Q35-80 37-60V64Q35 78 0 79Q-35 78-37 64Z" />
+              : <path class="lata" d="M-38-68Q-36-85 0-87Q36-85 38-68V72Q36 85 0 86Q-36 85-38 72Z" />}
+            <path class="vinco" d="M-22-76Q-25-55-27-38M22-76Q25-55 27-38" />
+            <path class="farol" d="M-33-72q4-7 12-8M33-72q-4-7-12-8" />
+            <path class="lanterna" d={c.tipo === 'hatch' ? 'M-33 70q3 5 10 6M33 70q-3 5-10 6' : 'M-34 77q3 5 10 6M34 77q-3 5-10 6'} />
+            {c.tipo === 'picape' ? (
+              <>
+                <path class="vidro" d="M-31-34Q0-46 31-34L26-14Q0-20-26-14ZM-26 14H26L28 21H-28ZM-33-28L-28-12V12L-33 17ZM33-28L28-12V12L33 17Z" />
+                <rect class="cacamba" x="-30" y="28" width="60" height="50" rx="4" />
+                <path class="vinco" d="M-18 30V76M-6 30V76M6 30V76M18 30V76" />
+              </>
+            ) : (
+              <path class="vidro" d={c.tipo === 'hatch'
+                ? 'M-31-32Q0-45 31-32L26-10Q0-17-26-10ZM-26 48Q0 53 26 48L30 65Q0 72-30 65ZM-33-26L-28-8V46L-33 58ZM33-26L28-8V46L33 58Z'
+                : 'M-31-32Q0-45 31-32L26-10Q0-17-26-10ZM-26 38Q0 43 26 38L31 57Q0 64-31 57ZM-33-26L-28-8V36L-33 50ZM33-26L28-8V36L33 50Z'} />
+            )}
+          </g>
+          <g class="placa" aria-hidden="true">
+            <rect x="-49" y="-17" width="98" height="34" rx="5" />
+            <path d="M-49-9v-3a5 5 0 0 1 5-5h88a5 5 0 0 1 5 5v3z" />
+            <text y="10.5">{c.placa}</text>
+          </g>
+        </g>
+      );
+    })}
+  </svg>
+
+  <div class="ficha">
+    <p data-ficha>
+      <strong data-ficha-nome>{inicial.nome} {ETAPAS[inicial.etapa].frase}</strong>
+      <span data-ficha-servico>{inicial.servico}, {inicial.valor}</span>
+    </p>
+    <button type="button" data-pausa hidden aria-label="Pausar animação do pátio">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path class="i-pausa" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-tocar" d="M5 3l8 5-8 5z" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  /* Em janela baixa o pátio encolhe para caber inteiro na abertura. */
+  .patio { width: 100%; max-width: calc(max(22rem, 100vh - 15rem) * 1.25); margin-inline: auto; }
+  .patio > svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; }
+  .faixas path { fill: none; stroke: #c98a1e; stroke-width: 5; opacity: .62; }
+  .faixas .divisa { stroke-width: 9; opacity: .85; }
+  .faixas .pista { stroke: #77736b; stroke-width: 4; stroke-dasharray: 34 26; opacity: .5; }
+  .faixas .elevador { stroke: #6d7580; stroke-width: 11; opacity: 1; }
+  .etapas text { fill: #d8d4cb; font-size: 25px; font-weight: 600; transition: fill .3s; }
+  .etapas text[data-ativa] { fill: rgb(var(--c-brand)); }
+
+  .carro { cursor: pointer; outline: none; }
+  .sombra { fill: #000; opacity: .45; }
+  .roda { stroke: #08090a; stroke-width: 9; stroke-linecap: round; }
+  .lata { fill: var(--cor); }
+  .vidro { fill: #15191e; }
+  .cacamba { fill: #24262a; }
+  .vinco { fill: none; stroke: #000; stroke-width: 1.5; opacity: .28; }
+  .farol, .lanterna { fill: none; stroke: #fff3cf; stroke-width: 4.5; stroke-linecap: round; }
+  .lanterna { stroke: #d3231b; }
+  .foco { fill: none; stroke: rgb(var(--c-brand)); stroke-width: 5; opacity: 0; transition: opacity .2s; }
+  .carro[data-ativo] .foco { opacity: 1; }
+  .carro:hover .foco { opacity: .6; }
+  .carro:focus-visible .foco { opacity: 1; stroke: #fff; }
+  .placa rect { fill: #f7f7f4; stroke: #111; stroke-width: 1.5; }
+  .placa path { fill: #1f3f94; }
+  .placa text { fill: #111; font-size: 18px; font-weight: 700; text-anchor: middle; letter-spacing: 0; }
+
+  .ficha { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-inline: 5%; }
+  .ficha p { display: grid; margin: 0; line-height: 1.4; }
+  .ficha strong { font-weight: 600; color: rgb(var(--c-ink)); }
+  .ficha span { font-size: .9rem; color: rgb(var(--c-ink-muted)); }
+  .ficha button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: rgb(var(--c-ink-muted)); }
+  .ficha button:hover { background: rgb(255 255 255 / .07); color: rgb(var(--c-ink)); }
+  .i-tocar, [data-pausado] .i-pausa { display: none; }
+  [data-pausado] .i-tocar { display: block; }
+  @media (max-width: 767px) {
+    .etapas text { font-size: 31px; }
+    .placa { transform: scale(1.12); }
+  }
+</style>
+
+<script>
+  import { ETAPAS, manobra, poseDaVaga, vagaLivre, type Lugar, type Pose } from './patio';
+
+  const DURACAO = 3400;
+  const DESCANSO = 1500;
+  const raiz = document.querySelector<HTMLElement>('[data-patio]');
+  if (raiz) {
+    const svg = raiz.querySelector('svg')!;
+    const nome = raiz.querySelector<HTMLElement>('[data-ficha-nome]')!;
+    const servico = raiz.querySelector<HTMLElement>('[data-ficha-servico]')!;
+    const ficha = raiz.querySelector<HTMLElement>('[data-ficha]')!;
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const carros = [...raiz.querySelectorAll<SVGGElement>('.carro')].map((el) => ({
+      el,
+      corpo: el.querySelector<SVGGElement>('.corpo')!,
+      etapa: Number(el.dataset.etapa),
+      vaga: Number(el.dataset.vaga),
+    }));
+    type Carro = (typeof carros)[number];
+
+    const posicionar = (c: Carro, p: Pose) => {
+      c.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      c.corpo.setAttribute('transform', `rotate(${p.giro.toFixed(1)})`);
+    };
+    const mostrar = (c: Carro, texto?: string) => {
+      carros.forEach((o) => o.el.toggleAttribute('data-ativo', o === c));
+      raiz.querySelectorAll('.etapas text').forEach((t, i) => t.toggleAttribute('data-ativa', i === c.etapa));
+      nome.textContent = `${c.el.dataset.nome} ${texto ?? ETAPAS[c.etapa].frase}`;
+      servico.textContent = c.el.dataset.servico!;
+    };
+    mostrar(carros[3]);
+
+    // Uma volta: entrega o pronto e puxa cada etapa anterior; depois o carro entregue volta como novo.
+    let passo = 0;
+    let atual: { carro: Carro; de: Pose | null; para: Pose | null; destino: Lugar | null } | null = null;
+    let naRua: Carro | null = null;
+    let relogio = 0;
+    let anterior = 0;
+    let raf = 0;
+    let visivel = false;
+    let pausado = false;
+
+    const proxima = () => {
+      const etapa = [3, 2, 1, 0, -1][passo++ % 5];
+      const carro = etapa < 0 ? naRua : carros.find((c) => c.etapa === etapa && c !== naRua);
+      if (!carro) return;
+      const de = etapa < 0 ? null : poseDaVaga(carro.etapa, carro.vaga);
+      let destino: Lugar | null = null;
+      if (etapa < 3) {
+        const vaga = vagaLivre(carros.filter((c) => c !== naRua), etapa + 1);
+        if (vaga < 0) return;
+        destino = { etapa: etapa + 1, vaga };
+      }
+      atual = { carro, de, para: destino && poseDaVaga(destino.etapa, destino.vaga), destino };
+      if (destino) Object.assign(carro, destino);
+      else naRua = carro;
+      if (etapa < 0) naRua = null;
+      // O carro em movimento passa por cima das vagas; muda a ordem só se ele não estiver com o foco.
+      if (!svg.contains(document.activeElement)) svg.append(carro.el);
+      carro.el.setAttribute('aria-label', `${carro.el.dataset.nome}, placa ${carro.el.dataset.placa}: ${destino ? ETAPAS[destino.etapa].frase : 'entregue'}`);
+      carro.el.dataset.etapa = destino ? String(destino.etapa) : 'entregue';
+      ficha.removeAttribute('aria-live');
+      mostrar(carro, destino ? undefined : 'saiu para o cliente');
+    };
+
+    const quadro = (agora: number) => {
+      raf = 0;
+      if (pausado) return;
+      relogio += Math.min(agora - anterior, 50);
+      anterior = agora;
+      if (atual) {
+        const p = Math.min(relogio / DURACAO, 1);
+        posicionar(atual.carro, manobra(atual.de, atual.para, p));
+        // Quem vai para a rua ou chega dela some e aparece aos poucos na beira do pátio.
+        const naVista = !atual.para ? (1 - p) / 0.25 : !atual.de ? p / 0.25 : 1;
+        atual.carro.el.style.opacity = String(Math.min(naVista, 1));
+        atual.carro.el.style.visibility = naVista > 0 ? '' : 'hidden';
+        if (p === 1) { atual = null; relogio = 0; }
+      } else if (relogio > DESCANSO) {
+        relogio = 0;
+        proxima();
+      }
+      agendar();
+    };
+    const agendar = () => {
+      if (!raf && visivel && !pausado && !document.hidden) raf = requestAnimationFrame(quadro);
+    };
+    const retomar = () => { anterior = performance.now(); agendar(); };
+    const pausar = (sim: boolean) => {
+      pausado = sim;
+      raiz.toggleAttribute('data-pausado', sim);
+      pausa.setAttribute('aria-label', sim ? 'Continuar animação do pátio' : 'Pausar animação do pátio');
+      if (!sim) retomar();
+    };
+
+    // Escolher um carro pausa o pátio, para dar tempo de ler.
+    const escolher = (c: Carro) => {
+      ficha.setAttribute('aria-live', 'polite');
+      pausar(true);
+      mostrar(c, c === naRua ? 'foi entregue' : undefined);
+    };
+    carros.forEach((c) => {
+      c.el.addEventListener('click', () => escolher(c));
+      c.el.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        escolher(c);
+      });
+    });
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pausado = true;
+    else {
+      pausa.hidden = false;
+      pausa.addEventListener('click', () => pausar(!pausado));
+      new IntersectionObserver((es) => {
+        visivel = es[es.length - 1].isIntersecting;
+        if (visivel) retomar();
+      }).observe(raiz);
+      document.addEventListener('visibilitychange', retomar);
+    }
+  }
+</script>

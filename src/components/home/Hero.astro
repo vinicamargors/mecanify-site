@@ -1,15 +1,15 @@
 ---
 import Botao from '../Botao.astro';
 import Tour from './Tour.astro';
-import radarDesktop from '../../assets/telas/radar-1440.avif';
-import radarMobile from '../../assets/telas/radar-390.avif';
+import Patio from './Patio.astro';
+import SeloTeste from '../SeloTeste.astro';
 
 const atalhos = [
   { titulo: 'Controle do pátio', texto: 'Veja a etapa de cada carro.', tela: 'radar' },
   { titulo: 'Ordens de serviço', texto: 'Do orçamento à entrega.', tela: 'ordens' },
   { titulo: 'Estoque de peças', texto: 'Acompanhe o consumo de peças.', tela: 'estoque' },
   { titulo: 'Gestão financeira', texto: 'Acompanhe o caixa da oficina.', tela: 'financeiro' },
-  { titulo: 'Emissão de NF-e e NFS-e', texto: 'Veja como emitir pela ordem.', tela: 'fiscal' },
+  { titulo: 'Notas fiscais', texto: 'NF-e e NFS-e pela ordem.', tela: 'fiscal' },
 ];
 ---
 
@@ -22,11 +22,9 @@ const atalhos = [
         <Botao cadastro origem="hero" class="h-12 px-6">Testar 30 dias grátis</Botao>
         <Botao href="#recursos" variante="secundario" class="h-12 px-6">Conhecer os recursos</Botao>
       </div>
+      <SeloTeste />
     </div>
-    <picture class="radar">
-      <source media="(max-width: 767px)" srcset={radarMobile.src} width={radarMobile.width} height={radarMobile.height} />
-      <img src={radarDesktop.src} width={radarDesktop.width} height={radarDesktop.height} alt="Tela do Radar do Pátio do Mecanify com veículos agrupados por etapa do serviço" fetchpriority="high" />
-    </picture>
+    <Patio />
   </div>
 </section>
 
@@ -50,30 +48,30 @@ const atalhos = [
 </div>
 
 <style>
-  .hero { background: #111214; color: #fff; }
-  .hero-grid, .workflow { display: grid; grid-template-columns: 0.93fr 1.07fr; align-items: center; gap: clamp(2rem, 4vw, 4rem); max-width: 76rem; margin-inline: auto; padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 4vw, 3rem); }
-  h1, h2 { font-weight: 680; line-height: 1.06; letter-spacing: -.055em; text-wrap: balance; }
-  h1 { font-size: clamp(2.65rem, 5vw, 4.6rem); }
+  .hero { overflow: clip; background: #1b1c1e; color: #fff; }
+  .hero-grid, .workflow { display: grid; align-items: center; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+  .hero-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4rem); padding-block: clamp(2rem, 4vh, 3.5rem); }
+  .workflow { grid-template-columns: .93fr 1.07fr; gap: clamp(2rem, 4vw, 4rem); padding-block: clamp(3.5rem, 7vw, 7rem); }
+  h1, h2 { font-weight: 680; line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
   h2 { font-size: clamp(2.25rem, 4.2vw, 3.8rem); }
-  p { max-width: 46ch; margin-block: 1.25rem 1.75rem; color: #c4c1ba; line-height: 1.65; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .radar { display: block; overflow: hidden; border: 1px solid #454340; border-radius: .9rem; }
-  .radar img, .workflow img { display: block; width: 100%; height: auto; }
-  .office { background: #f6f4ee; color: #171716; }
-  .shortcuts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; max-width: 76rem; margin-inline: auto; padding: 1.5rem clamp(1.25rem, 4vw, 3rem); }
-  .shortcuts a { display: grid; gap: .3rem; border-inline-start: 3px solid #d78b16; padding: .25rem .8rem; }
-  .shortcuts a:hover strong, .shortcuts a[aria-current] strong { text-decoration: underline; text-underline-offset: .2em; }
-  .shortcuts a:last-child { background: #f0e7d7; }
-  .shortcuts span { color: #57544e; font-size: .875rem; }
-  .workflow { border-top: 1px solid #dedad0; }
-  .workflow p { color: #57544e; }
-  .workflow img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 82% center; border-radius: .9rem; }
-  @media (max-width: 767px) {
-    .hero-grid, .workflow { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-    .radar { max-height: 24rem; }
-    .radar img { height: min(24rem, 100vw); object-fit: cover; object-position: top; }
+  .hero-grid > div > p, .workflow p { max-width: 46ch; margin-block: 1.25rem 1.75rem; color: #c4c1ba; line-height: 1.65; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+  .shortcuts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; max-width: 76rem; margin-inline: auto; padding: 1.75rem clamp(1.25rem, 4vw, 3rem); }
+  .shortcuts a { display: grid; align-content: start; gap: .3rem; padding-block: .25rem; }
+  .shortcuts strong { font-weight: 600; }
+  .shortcuts a:hover strong, .shortcuts a[aria-current] strong { color: rgb(var(--c-brand-ink)); }
+  .shortcuts span { color: rgb(var(--c-ink-muted)); font-size: .875rem; }
+  .workflow img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 82% center; border-radius: .9rem; }
+  @media (max-width: 1023px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
     .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .shortcuts a:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .hero-grid { padding-block: 1.75rem 2rem; gap: 1.75rem; }
+    .hero-grid > div > p { margin-block: 1rem 1.25rem; }
+    .workflow { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   }
   @media (max-width: 380px) {
     .actions { display: grid; }
